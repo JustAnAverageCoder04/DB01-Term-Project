@@ -1,0 +1,45 @@
+├ ƒ /api/organization/reapply                   247 B         103 kB
+├ ƒ /api/organizer/campaigns                    247 B         103 kB
+├ ƒ /api/organizer/campaigns/[id]               247 B         103 kB
+├ ƒ /api/organizer/campaigns/[id]/cancel        247 B         103 kB
+├ ƒ /api/organizer/campaigns/[id]/outcome       247 B         103 kB
+├ ƒ /bank                                     1.56 kB         104 kB
+├ ƒ /bank/inventory                             247 B         103 kB
+├ ƒ /bank/inventory/[id]                      3.11 kB         106 kB
+├ ƒ /bank/inventory/[id]/edit                 1.38 kB         105 kB
+├ ƒ /bank/inventory/new                       1.38 kB         105 kB
+├ ƒ /bank/record-donation                       247 B         103 kB
+├ ƒ /bank/requests                              247 B         103 kB
+├ ƒ /bank/settings                            1.41 kB         105 kB
+├ ƒ /dev/outbox                                 666 B         103 kB
+├ ƒ /donor                                      191 B         106 kB
+├ ƒ /donor/campaigns                            191 B         106 kB
+├ ƒ /donor/campaigns/[id]                       734 B         106 kB
+├ ƒ /donor/history                            2.59 kB         105 kB
+├ ƒ /donor/profile                            2.86 kB         106 kB
+├ ƒ /donor/requests/[id]                        247 B         103 kB
+├ ƒ /forgot-password                          2.93 kB         109 kB
+├ ƒ /hospital                                   191 B         106 kB
+├ ƒ /hospital/requests                          191 B         106 kB
+├ ƒ /hospital/requests/[id]                   1.42 kB         106 kB
+├ ƒ /hospital/requests/[id]/edit                967 B         107 kB
+├ ƒ /hospital/requests/[id]/match               247 B         103 kB
+├ ƒ /hospital/requests/new                      162 B         106 kB
+├ ƒ /hospital/search                            247 B         103 kB
+├ ƒ /notifications                              667 B         107 kB
+├ ƒ /organizer                                  247 B         103 kB
+├ ƒ /organizer/campaigns                      1.91 kB         108 kB
+├ ƒ /organizer/campaigns/[id]                   649 B         110 kB
+├ ƒ /organizer/campaigns/[id]/complete        2.37 kB         105 kB
+├ ƒ /organizer/campaigns/new                    162 B         106 kB
+├ ƒ /register/donor                           3.36 kB         110 kB
+├ ƒ /register/organization                    3.08 kB         109 kB
+└ ƒ /status                                     667 B         107 kB
++ First Load JS shared by all                  103 kB
+  ├ chunks/1255-b84741b894bb9354.js           46.6 kB
+  ├ chunks/4bd1b696-f785427dddbba9fb.js       54.2 kB
+  └ other shared chunks (total)               1.93 kB
+
+
+ƒ  (Dynamic)  server-rendered on demand
+

@@ -1,0 +1,4 @@
+Command: node node_modules/typescript/bin/tsc --noEmit
+Result: clean (exit code 0)
+Date: 6 December 2026
+Scope: Sprint 2 build (Modules 10-17, including Member 1 Module 14 + 17)

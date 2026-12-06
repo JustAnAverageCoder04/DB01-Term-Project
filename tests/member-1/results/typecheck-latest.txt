@@ -1,0 +1,4 @@
+Sprint 1 verification record
+Command: pnpm typecheck (tsc --noEmit)
+Result: exit 0, no errors
+Recorded: 12 November 2026

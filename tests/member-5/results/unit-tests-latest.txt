@@ -1,0 +1,3523 @@
+
+> wasl@1.0.0 test /home/claude/wasl-swe-project
+> node tests/run-all.ts
+
+(node:2213) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/claude/wasl-swe-project/tests/run-all.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/claude/wasl-swe-project/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Wasl test suite — loading 19 test files from tests/
+  • member-1/unit/csrf.test.ts
+  • member-1/unit/format.test.ts
+  • member-1/unit/i18n.test.ts
+  • member-1/unit/password.test.ts
+TAP version 13
+# Subtest: isSameOrigin
+    # Subtest: allows a same-origin request (Origin host equals Host)
+    ok 1 - allows a same-origin request (Origin host equals Host)
+      ---
+      duration_ms: 16.97495
+      type: 'test'
+      ...
+    # Subtest: allows a proxied request using x-forwarded-host
+    ok 2 - allows a proxied request using x-forwarded-host
+      ---
+      duration_ms: 0.262893
+      type: 'test'
+      ...
+    # Subtest: rejects a request from another origin
+    ok 3 - rejects a request from another origin
+      ---
+      duration_ms: 0.938166
+      type: 'test'
+      ...
+    # Subtest: rejects a request whose Origin does not match the forwarded host
+    ok 4 - rejects a request whose Origin does not match the forwarded host
+      ---
+      duration_ms: 3.338189
+      type: 'test'
+      ...
+    # Subtest: rejects an unparseable Origin value
+    ok 5 - rejects an unparseable Origin value
+      ---
+      duration_ms: 0.264573
+      type: 'test'
+      ...
+    # Subtest: rejects a request with an Origin but no host to compare against
+    ok 6 - rejects a request with an Origin but no host to compare against
+      ---
+      duration_ms: 31.294866
+      type: 'test'
+      ...
+    # Subtest: allows a request with no Origin header (same-site cookie is the primary defence)
+    ok 7 - allows a request with no Origin header (same-site cookie is the primary defence)
+      ---
+      duration_ms: 0.749413
+      type: 'test'
+      ...
+    # Subtest: the host comparison is case-insensitive, as HTTP hosts are
+    ok 8 - the host comparison is case-insensitive, as HTTP hosts are
+      ---
+      duration_ms: 0.268063
+      type: 'test'
+      ...
+    1..8
+ok 1 - isSameOrigin
+  ---
+  duration_ms: 56.857848
+  type: 'suite'
+  ...
+(node:2213) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/claude/wasl-swe-project/src/lib/i18n/index.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/claude/wasl-swe-project/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: PKT time zone
+    # Subtest: Asia/Karachi is the single configured zone
+    ok 1 - Asia/Karachi is the single configured zone
+      ---
+      duration_ms: 0.238556
+      type: 'test'
+      ...
+    # Subtest: a UTC instant is rendered in PKT, not UTC
+    ok 2 - a UTC instant is rendered in PKT, not UTC
+      ---
+      duration_ms: 12.35165
+      type: 'test'
+      ...
+    1..2
+ok 2 - PKT time zone
+  ---
+  duration_ms: 84.110343
+  type: 'suite'
+  ...
+# Subtest: formatDate
+    # Subtest: renders the day, short month and year
+    ok 1 - renders the day, short month and year
+      ---
+      duration_ms: 0.227029
+      type: 'test'
+      ...
+    # Subtest: accepts an ISO string
+    ok 2 - accepts an ISO string
+      ---
+      duration_ms: 0.121464
+      type: 'test'
+      ...
+    # Subtest: renders Urdu dates in Urdu while keeping the Gregorian year
+    ok 3 - renders Urdu dates in Urdu while keeping the Gregorian year
+      ---
+      duration_ms: 0.752625
+      type: 'test'
+      ...
+    # Subtest: returns an em dash for empty or invalid input
+    ok 4 - returns an em dash for empty or invalid input
+      ---
+      duration_ms: 0.07568
+      type: 'test'
+      ...
+    1..4
+ok 3 - formatDate
+  ---
+  duration_ms: 1.311986
+  type: 'suite'
+  ...
+# Subtest: formatDateTime
+    # Subtest: renders date and 24-hour time in PKT
+    ok 1 - renders date and 24-hour time in PKT
+      ---
+      duration_ms: 0.221489
+      type: 'test'
+      ...
+    # Subtest: uses a 24-hour clock, never AM/PM
+    ok 2 - uses a 24-hour clock, never AM/PM
+      ---
+      duration_ms: 0.345298
+      type: 'test'
+      ...
+    # Subtest: returns an em dash for empty or invalid input
+    ok 3 - returns an em dash for empty or invalid input
+      ---
+      duration_ms: 0.06885
+      type: 'test'
+      ...
+    1..3
+ok 4 - formatDateTime
+  ---
+  duration_ms: 0.72909
+  type: 'suite'
+  ...
+# Subtest: formatTime
+    # Subtest: renders the time only
+    ok 1 - renders the time only
+      ---
+      duration_ms: 0.209457
+      type: 'test'
+      ...
+    # Subtest: renders midnight as 00:00
+    ok 2 - renders midnight as 00:00
+      ---
+      duration_ms: 0.102778
+      type: 'test'
+      ...
+    # Subtest: returns an em dash for empty input
+    ok 3 - returns an em dash for empty input
+      ---
+      duration_ms: 0.040557
+      type: 'test'
+      ...
+    1..3
+ok 5 - formatTime
+  ---
+  duration_ms: 0.428883
+  type: 'suite'
+  ...
+# Subtest: relativeTimeParts
+    # Subtest: anything under a minute is 'now'
+    ok 1 - anything under a minute is 'now'
+      ---
+      duration_ms: 0.6731
+      type: 'test'
+      ...
+    # Subtest: minutes bucket for under an hour
+    ok 2 - minutes bucket for under an hour
+      ---
+      duration_ms: 0.202014
+      type: 'test'
+      ...
+    # Subtest: hours bucket from 60 minutes to under 24 hours
+    ok 3 - hours bucket from 60 minutes to under 24 hours
+      ---
+      duration_ms: 0.189719
+      type: 'test'
+      ...
+    # Subtest: days bucket from 24 hours
+    ok 4 - days bucket from 24 hours
+      ---
+      duration_ms: 0.211124
+      type: 'test'
+      ...
+    # Subtest: a future timestamp is treated as now, never a negative age
+    ok 5 - a future timestamp is treated as now, never a negative age
+      ---
+      duration_ms: 0.067042
+      type: 'test'
+      ...
+    # Subtest: empty input is now
+    ok 6 - empty input is now
+      ---
+      duration_ms: 0.034398
+      type: 'test'
+      ...
+    1..6
+ok 6 - relativeTimeParts
+  ---
+  duration_ms: 2.695465
+  type: 'suite'
+  ...
+# Subtest: waitingTimeParts (FR-ADM-09)
+    # Subtest: splits the wait into whole days and remaining hours
+    ok 1 - splits the wait into whole days and remaining hours
+      ---
+      duration_ms: 0.100584
+      type: 'test'
+      ...
+    # Subtest: a registration that just arrived has waited no whole hours
+    ok 2 - a registration that just arrived has waited no whole hours
+      ---
+      duration_ms: 0.03472
+      type: 'test'
+      ...
+    # Subtest: a future timestamp never produces a negative wait
+    ok 3 - a future timestamp never produces a negative wait
+      ---
+      duration_ms: 0.031009
+      type: 'test'
+      ...
+    # Subtest: accepts an ISO string
+    ok 4 - accepts an ISO string
+      ---
+      duration_ms: 0.189218
+      type: 'test'
+      ...
+    1..4
+ok 7 - waitingTimeParts (FR-ADM-09)
+  ---
+  duration_ms: 0.423389
+  type: 'suite'
+  ...
+# Subtest: formatFileSize
+    # Subtest: bytes below 1 KB
+    ok 1 - bytes below 1 KB
+      ---
+      duration_ms: 0.126547
+      type: 'test'
+      ...
+    # Subtest: kilobytes
+    ok 2 - kilobytes
+      ---
+      duration_ms: 0.038562
+      type: 'test'
+      ...
+    # Subtest: megabytes with one decimal place
+    ok 3 - megabytes with one decimal place
+      ---
+      duration_ms: 0.03086
+      type: 'test'
+      ...
+    # Subtest: zero, negative and non-numeric input is 0 KB
+    ok 4 - zero, negative and non-numeric input is 0 KB
+      ---
+      duration_ms: 0.031597
+      type: 'test'
+      ...
+    1..4
+ok 8 - formatFileSize
+  ---
+  duration_ms: 0.289867
+  type: 'suite'
+  ...
+# Subtest: dictionary completeness (NFR-LOC-01)
+    # Subtest: English and Urdu define exactly the same keys
+    ok 1 - English and Urdu define exactly the same keys
+      ---
+      duration_ms: 2.954581
+      type: 'test'
+      ...
+    # Subtest: no value is empty in either language
+    ok 2 - no value is empty in either language
+      ---
+      duration_ms: 0.490468
+      type: 'test'
+      ...
+    # Subtest: allKeys is sorted and unique
+    ok 3 - allKeys is sorted and unique
+      ---
+      duration_ms: 0.547014
+      type: 'test'
+      ...
+    # Subtest: every key is used in both languages with the same placeholders
+    ok 4 - every key is used in both languages with the same placeholders
+      ---
+      duration_ms: 1.418973
+      type: 'test'
+      ...
+    # Subtest: each shared key has exactly one owning dictionary part (NFR-MAIN-02)
+    ok 5 - each shared key has exactly one owning dictionary part (NFR-MAIN-02)
+      ---
+      duration_ms: 33.864085
+      type: 'test'
+      ...
+    # Subtest: the four verification statuses keep their short labels (SRS 4.2, IR-02)
+    ok 6 - the four verification statuses keep their short labels (SRS 4.2, IR-02)
+      ---
+      duration_ms: 0.148039
+      type: 'test'
+      ...
+    # Subtest: Urdu screens use Urdu script, not leftover English
+    ok 7 - Urdu screens use Urdu script, not leftover English
+      ---
+      duration_ms: 0.312674
+      type: 'test'
+      ...
+    1..7
+ok 9 - dictionary completeness (NFR-LOC-01)
+  ---
+  duration_ms: 39.93984
+  type: 'suite'
+  ...
+# Subtest: translate
+    # Subtest: returns the English string
+    ok 1 - returns the English string
+      ---
+      duration_ms: 0.186331
+      type: 'test'
+      ...
+    # Subtest: returns the Urdu string
+    ok 2 - returns the Urdu string
+      ---
+      duration_ms: 0.033561
+      type: 'test'
+      ...
+    # Subtest: falls back to English for a key that only English defines
+    ok 3 - falls back to English for a key that only English defines
+      ---
+      duration_ms: 0.034712
+      type: 'test'
+      ...
+    # Subtest: falls back to the key itself when no dictionary defines it
+    ok 4 - falls back to the key itself when no dictionary defines it
+      ---
+      duration_ms: 0.027746
+      type: 'test'
+      ...
+    # Subtest: interpolates values into the translated string
+    ok 5 - interpolates values into the translated string
+      ---
+      duration_ms: 0.064231
+      type: 'test'
+      ...
+    # Subtest: interpolates numbers
+    ok 6 - interpolates numbers
+      ---
+      duration_ms: 0.037357
+      type: 'test'
+      ...
+    # Subtest: leaves a placeholder untouched when no value is supplied
+    ok 7 - leaves a placeholder untouched when no value is supplied
+      ---
+      duration_ms: 0.025723
+      type: 'test'
+      ...
+    # Subtest: ignores extra values that the template does not use
+    ok 8 - ignores extra values that the template does not use
+      ---
+      duration_ms: 0.031012
+      type: 'test'
+      ...
+    # Subtest: createTranslator binds a language and interpolates
+    ok 9 - createTranslator binds a language and interpolates
+      ---
+      duration_ms: 0.045162
+      type: 'test'
+      ...
+    1..9
+ok 10 - translate
+  ---
+  duration_ms: 0.609286
+  type: 'suite'
+  ...
+# Subtest: interpolate
+    # Subtest: replaces every placeholder occurrence
+    ok 1 - replaces every placeholder occurrence
+      ---
+      duration_ms: 0.052508
+      type: 'test'
+      ...
+    # Subtest: replaces several different placeholders
+    ok 2 - replaces several different placeholders
+      ---
+      duration_ms: 0.075948
+      type: 'test'
+      ...
+    # Subtest: returns the template unchanged when no values are given
+    ok 3 - returns the template unchanged when no values are given
+      ---
+      duration_ms: 0.033808
+      type: 'test'
+      ...
+    # Subtest: keeps an unknown placeholder as written
+    ok 4 - keeps an unknown placeholder as written
+      ---
+      duration_ms: 0.033658
+      type: 'test'
+      ...
+    # Subtest: a value is inserted literally, not re-interpreted
+    ok 5 - a value is inserted literally, not re-interpreted
+      ---
+      duration_ms: 0.026522
+      type: 'test'
+      ...
+    1..5
+ok 11 - interpolate
+  ---
+  duration_ms: 0.280133
+  type: 'suite'
+  ...
+# Subtest: direction (NFR-LOC-03)
+    # Subtest: Urdu is right-to-left and English is left-to-right
+    ok 1 - Urdu is right-to-left and English is left-to-right
+      ---
+      duration_ms: 0.054675
+      type: 'test'
+      ...
+    # Subtest: exactly two supported languages
+    ok 2 - exactly two supported languages
+      ---
+      duration_ms: 0.036891
+      type: 'test'
+      ...
+    # Subtest: isLocale accepts only en and ur
+    ok 3 - isLocale accepts only en and ur
+      ---
+      duration_ms: 0.034004
+      type: 'test'
+      ...
+    1..3
+ok 12 - direction (NFR-LOC-03)
+  ---
+  duration_ms: 0.160183
+  type: 'suite'
+  ...
+  • member-1/unit/request-notifications.test.ts
+  • member-1/unit/rules.test.ts
+# Subtest: hashPassword
+    # Subtest: never returns the password itself (NFR-SEC-01)
+    ok 1 - never returns the password itself (NFR-SEC-01)
+      ---
+      duration_ms: 48.068807
+      type: 'test'
+      ...
+  • member-1/unit/validation.test.ts
+  • member-2/admin.test.ts
+  • member-2/audit.test.ts
+    # Subtest: stores a scrypt record with its own parameters
+    ok 2 - stores a scrypt record with its own parameters
+      ---
+      duration_ms: 37.928665
+      type: 'test'
+      ...
+  • member-2/flags.test.ts
+  • member-2/inventory.test.ts
+  • member-2/reports.test.ts
+  • member-2/settings.test.ts
+  • member-3/unit/inventory-rules.test.ts
+  • member-3/unit/monitoring-rules.test.ts
+  • member-4/unit/campaign-rules.test.ts
+  • member-4/unit/donor-rules.test.ts
+  • member-5/unit/request-rules.test.ts
+  • member-5/unit/search-rules.test.ts
+    # Subtest: uses a different salt (and therefore a different hash) every time
+    ok 3 - uses a different salt (and therefore a different hash) every time
+      ---
+      duration_ms: 88.928012
+      type: 'test'
+      ...
+    1..3
+ok 13 - hashPassword
+  ---
+  duration_ms: 175.155632
+  type: 'suite'
+  ...
+# Subtest: verifyPassword
+    # Subtest: accepts the correct password
+    ok 1 - accepts the correct password
+      ---
+      duration_ms: 65.834773
+      type: 'test'
+      ...
+    # Subtest: rejects a wrong password
+    ok 2 - rejects a wrong password
+      ---
+      duration_ms: 148.057536
+      type: 'test'
+      ...
+    # Subtest: rejects a hash that has been tampered with
+    ok 3 - rejects a hash that has been tampered with
+      ---
+      duration_ms: 63.400792
+      type: 'test'
+      ...
+    # Subtest: rejects a malformed stored value instead of throwing
+    ok 4 - rejects a malformed stored value instead of throwing
+      ---
+      duration_ms: 0.306261
+      type: 'test'
+      ...
+    # Subtest: rejects null and undefined stored values
+    ok 5 - rejects null and undefined stored values
+      ---
+      duration_ms: 0.064362
+      type: 'test'
+      ...
+    # Subtest: two hashes of the same password both verify
+    ok 6 - two hashes of the same password both verify
+      ---
+      duration_ms: 130.476948
+      type: 'test'
+      ...
+    # Subtest: a hash does not verify against a different password
+    ok 7 - a hash does not verify against a different password
+      ---
+      duration_ms: 71.555722
+      type: 'test'
+      ...
+    1..7
+ok 14 - verifyPassword
+  ---
+  duration_ms: 480.317378
+  type: 'suite'
+  ...
+# Subtest: randomToken
+    # Subtest: returns a URL-safe token of the requested size
+    ok 1 - returns a URL-safe token of the requested size
+      ---
+      duration_ms: 0.375077
+      type: 'test'
+      ...
+    # Subtest: tokens are unique
+    ok 2 - tokens are unique
+      ---
+      duration_ms: 0.19458
+      type: 'test'
+      ...
+    # Subtest: honours a custom byte length
+    ok 3 - honours a custom byte length
+      ---
+      duration_ms: 0.04237
+      type: 'test'
+      ...
+    1..3
+ok 15 - randomToken
+  ---
+  duration_ms: 0.718846
+  type: 'suite'
+  ...
+# Subtest: category mapping matches the notification centre categories
+ok 16 - category mapping matches the notification centre categories
+  ---
+  duration_ms: 0.316181
+  type: 'test'
+  ...
+# Subtest: category label keys are the notification-centre keys
+ok 17 - category label keys are the notification-centre keys
+  ---
+  duration_ms: 0.083757
+  type: 'test'
+  ...
+# Subtest: request categories are recognised and other categories are not
+ok 18 - request categories are recognised and other categories are not
+  ---
+  duration_ms: 0.057121
+  type: 'test'
+  ...
+# Subtest: new-request notice contains every FR-NOT-08 field
+ok 19 - new-request notice contains every FR-NOT-08 field
+  ---
+  duration_ms: 0.082027
+  type: 'test'
+  ...
+# Subtest: new-request notice states the delivery date and needed-by date
+ok 20 - new-request notice states the delivery date and needed-by date
+  ---
+  duration_ms: 0.055127
+  type: 'test'
+  ...
+# Subtest: Urdu request notice is translated, not left in English
+ok 21 - Urdu request notice is translated, not left in English
+  ---
+  duration_ms: 0.061373
+  type: 'test'
+  ...
+# Subtest: no request notice contains patient information
+ok 22 - no request notice contains patient information
+  ---
+  duration_ms: 0.226328
+  type: 'test'
+  ...
+# Subtest: donor match notice tells the donor it is a potential match
+ok 23 - donor match notice tells the donor it is a potential match
+  ---
+  duration_ms: 0.066228
+  type: 'test'
+  ...
+# Subtest: updated notice shows the new status
+ok 24 - updated notice shows the new status
+  ---
+  duration_ms: 0.04335
+  type: 'test'
+  ...
+# Subtest: closed notice includes the closure reason
+ok 25 - closed notice includes the closure reason
+  ---
+  duration_ms: 0.041766
+  type: 'test'
+  ...
+# Subtest: willing response reveals donor details after consent, declined does not
+ok 26 - willing response reveals donor details after consent, declined does not
+  ---
+  duration_ms: 0.065597
+  type: 'test'
+  ...
+# Subtest: bank offer notice shows the bank, units and reserved units
+ok 27 - bank offer notice shows the bank, units and reserved units
+  ---
+  duration_ms: 0.040933
+  type: 'test'
+  ...
+# Subtest: new-request SMS uses SMS only when the bank enabled it
+ok 28 - new-request SMS uses SMS only when the bank enabled it
+  ---
+  duration_ms: 0.185164
+  type: 'test'
+  ...
+# Subtest: Critical donor notice uses every enabled external channel
+ok 29 - Critical donor notice uses every enabled external channel
+  ---
+  duration_ms: 0.054889
+  type: 'test'
+  ...
+# Subtest: Urgent donor notice follows the same enabled-channel rule
+ok 30 - Urgent donor notice follows the same enabled-channel rule
+  ---
+  duration_ms: 0.049109
+  type: 'test'
+  ...
+# Subtest: Planned requests never produce donor matching notices
+ok 31 - Planned requests never produce donor matching notices
+  ---
+  duration_ms: 0.028126
+  type: 'test'
+  ...
+# Subtest: hospital notices stay in the platform
+ok 32 - hospital notices stay in the platform
+  ---
+  duration_ms: 0.095504
+  type: 'test'
+  ...
+# Subtest: change notices reach donors on SMS and WhatsApp but banks only on SMS
+ok 33 - change notices reach donors on SMS and WhatsApp but banks only on SMS
+  ---
+  duration_ms: 0.047704
+  type: 'test'
+  ...
+# Subtest: dedupe keys are stable for the same event, version and recipient
+ok 34 - dedupe keys are stable for the same event, version and recipient
+  ---
+  duration_ms: 0.076105
+  type: 'test'
+  ...
+# Subtest: dedupe keys differ per recipient and per version
+ok 35 - dedupe keys differ per recipient and per version
+  ---
+  duration_ms: 0.038489
+  type: 'test'
+  ...
+# Subtest: each event kind has its own dedupe prefix
+ok 36 - each event kind has its own dedupe prefix
+  ---
+  duration_ms: 0.072871
+  type: 'test'
+  ...
+# Subtest: delivery retry is allowed three times inside five minutes
+ok 37 - delivery retry is allowed three times inside five minutes
+  ---
+  duration_ms: 0.086489
+  type: 'test'
+  ...
+# Subtest: delivery retry stops after the five-minute window
+ok 38 - delivery retry stops after the five-minute window
+  ---
+  duration_ms: 0.038631
+  type: 'test'
+  ...
+# Subtest: missing or invalid first-failure time never retries
+ok 39 - missing or invalid first-failure time never retries
+  ---
+  duration_ms: 0.032099
+  type: 'test'
+  ...
+# Subtest: delivery date can be omitted before Module 17 is delivered
+ok 40 - delivery date can be omitted before Module 17 is delivered
+  ---
+  duration_ms: 0.902674
+  type: 'test'
+  ...
+# Subtest: ROLE_HOME
+    # Subtest: every role has exactly one home
+    ok 1 - every role has exactly one home
+      ---
+      duration_ms: 0.125446
+      type: 'test'
+      ...
+    1..1
+ok 41 - ROLE_HOME
+  ---
+  duration_ms: 0.183453
+  type: 'suite'
+  ...
+# Subtest: landingPath
+    # Subtest: a verified organization goes to its own home
+    ok 1 - a verified organization goes to its own home
+      ---
+      duration_ms: 0.070681
+      type: 'test'
+      ...
+    # Subtest: pending, rejected and suspended organizations go to the status screen (G-04)
+    ok 2 - pending, rejected and suspended organizations go to the status screen (G-04)
+      ---
+      duration_ms: 0.071606
+      type: 'test'
+      ...
+    # Subtest: admin and donor have no organization and go to their own home
+    ok 3 - admin and donor have no organization and go to their own home
+      ---
+      duration_ms: 0.047482
+      type: 'test'
+      ...
+    1..3
+ok 42 - landingPath
+  ---
+  duration_ms: 0.248609
+  type: 'suite'
+  ...
+# Subtest: canOperate (FR-VER-03)
+    # Subtest: only a Verified organization may use operational features
+    ok 1 - only a Verified organization may use operational features
+      ---
+      duration_ms: 0.284105
+      type: 'test'
+      ...
+    # Subtest: pending, rejected and suspended organizations are blocked
+    ok 2 - pending, rejected and suspended organizations are blocked
+      ---
+      duration_ms: 0.129781
+      type: 'test'
+      ...
+    # Subtest: a missing organization status blocks an organization user
+    ok 3 - a missing organization status blocks an organization user
+      ---
+      duration_ms: 0.055613
+      type: 'test'
+      ...
+    # Subtest: admin and donor are not organization users and are not blocked
+    ok 4 - admin and donor are not organization users and are not blocked
+      ---
+      duration_ms: 0.039928
+      type: 'test'
+      ...
+    1..4
+ok 43 - canOperate (FR-VER-03)
+  ---
+  duration_ms: 0.601355
+  type: 'suite'
+  ...
+# Subtest: login lockout thresholds (NFR-SEC-02)
+    # Subtest: 5 failed attempts and a 15-minute lock are the documented defaults
+    ok 1 - 5 failed attempts and a 15-minute lock are the documented defaults
+      ---
+      duration_ms: 0.123244
+      type: 'test'
+      ...
+    # Subtest: an account is locked after exactly 5 failed attempts
+    ok 2 - an account is locked after exactly 5 failed attempts
+      ---
+      duration_ms: 0.110619
+      type: 'test'
+      ...
+    # Subtest: the lock lasts exactly 15 minutes
+    ok 3 - the lock lasts exactly 15 minutes
+      ---
+      duration_ms: 0.095908
+      type: 'test'
+      ...
+    # Subtest: remaining attempts count down from 4 to 0
+    ok 4 - remaining attempts count down from 4 to 0
+      ---
+      duration_ms: 0.221604
+      type: 'test'
+      ...
+    # Subtest: a custom threshold and lock length are respected
+    ok 5 - a custom threshold and lock length are respected
+      ---
+      duration_ms: 0.077402
+      type: 'test'
+      ...
+    # Subtest: a negative or fractional previous count cannot produce a negative attempt count
+    ok 6 - a negative or fractional previous count cannot produce a negative attempt count
+      ---
+      duration_ms: 0.044815
+      type: 'test'
+      ...
+    1..6
+ok 44 - login lockout thresholds (NFR-SEC-02)
+  ---
+  duration_ms: 0.770084
+  type: 'suite'
+  ...
+# Subtest: isLocked
+    # Subtest: true while the lock has not expired
+    ok 1 - true while the lock has not expired
+      ---
+      duration_ms: 0.077446
+      type: 'test'
+      ...
+    # Subtest: false once the lock has expired
+    ok 2 - false once the lock has expired
+      ---
+      duration_ms: 0.028786
+      type: 'test'
+      ...
+    # Subtest: false when there is no lock
+    ok 3 - false when there is no lock
+      ---
+      duration_ms: 0.025791
+      type: 'test'
+      ...
+    # Subtest: false for an unparseable timestamp
+    ok 4 - false for an unparseable timestamp
+      ---
+      duration_ms: 0.022412
+      type: 'test'
+      ...
+    1..4
+ok 45 - isLocked
+  ---
+  duration_ms: 0.200815
+  type: 'suite'
+  ...
+# Subtest: minutesUntil
+    # Subtest: rounds a partial minute up
+    ok 1 - rounds a partial minute up
+      ---
+      duration_ms: 0.053913
+      type: 'test'
+      ...
+    # Subtest: reports 15 for a full 15-minute lock
+    ok 2 - reports 15 for a full 15-minute lock
+      ---
+      duration_ms: 0.024922
+      type: 'test'
+      ...
+    # Subtest: never reports less than 1 minute
+    ok 3 - never reports less than 1 minute
+      ---
+      duration_ms: 0.024329
+      type: 'test'
+      ...
+    # Subtest: accepts an ISO string
+    ok 4 - accepts an ISO string
+      ---
+      duration_ms: 0.021997
+      type: 'test'
+      ...
+    1..4
+ok 46 - minutesUntil
+  ---
+  duration_ms: 0.163617
+  type: 'suite'
+  ...
+# Subtest: normalizeMobile
+    # Subtest: normalises 0300-1234567 to E.164
+    ok 1 - normalises 0300-1234567 to E.164
+      ---
+      duration_ms: 0.23645
+      type: 'test'
+      ...
+    # Subtest: normalises +92 300 1234567 to E.164
+    ok 2 - normalises +92 300 1234567 to E.164
+      ---
+      duration_ms: 0.148484
+      type: 'test'
+      ...
+    # Subtest: normalises 923001234567 to E.164
+    ok 3 - normalises 923001234567 to E.164
+      ---
+      duration_ms: 0.045477
+      type: 'test'
+      ...
+    # Subtest: normalises the unpunctuated national form 03001234567
+    ok 4 - normalises the unpunctuated national form 03001234567
+      ---
+      duration_ms: 0.036935
+      type: 'test'
+      ...
+    # Subtest: normalises a bare 10-digit number
+    ok 5 - normalises a bare 10-digit number
+      ---
+      duration_ms: 0.05602
+      type: 'test'
+      ...
+    # Subtest: ignores dashes and spaces anywhere in the number
+    ok 6 - ignores dashes and spaces anywhere in the number
+      ---
+      duration_ms: 0.04794
+      type: 'test'
+      ...
+    # Subtest: accepts the new 4xx mobile range used from 2026
+    ok 7 - accepts the new 4xx mobile range used from 2026
+      ---
+      duration_ms: 0.033932
+      type: 'test'
+      ...
+    # Subtest: rejects 12345 (too short)
+    ok 8 - rejects 12345 (too short)
+      ---
+      duration_ms: 0.045506
+      type: 'test'
+      ...
+    # Subtest: rejects a Karachi landline such as 021-1234567
+    ok 9 - rejects a Karachi landline such as 021-1234567
+      ---
+      duration_ms: 0.037424
+      type: 'test'
+      ...
+    # Subtest: rejects a number with the wrong length
+    ok 10 - rejects a number with the wrong length
+      ---
+      duration_ms: 0.035574
+      type: 'test'
+      ...
+    # Subtest: rejects a non-Pakistani number
+    ok 11 - rejects a non-Pakistani number
+      ---
+      duration_ms: 0.02773
+      type: 'test'
+      ...
+    # Subtest: rejects empty and non-numeric input
+    ok 12 - rejects empty and non-numeric input
+      ---
+      duration_ms: 0.029286
+      type: 'test'
+      ...
+    # Subtest: isMobile agrees with normalizeMobile
+    ok 13 - isMobile agrees with normalizeMobile
+      ---
+      duration_ms: 0.04706
+      type: 'test'
+      ...
+    # Subtest: formatMobile shows the pretty +92 300 1234567 form
+    ok 14 - formatMobile shows the pretty +92 300 1234567 form
+      ---
+      duration_ms: 0.050479
+      type: 'test'
+      ...
+    # Subtest: formatMobile leaves an invalid number unchanged
+    ok 15 - formatMobile leaves an invalid number unchanged
+      ---
+      duration_ms: 0.027142
+      type: 'test'
+      ...
+    1..15
+ok 47 - normalizeMobile
+  ---
+  duration_ms: 1.151545
+  type: 'suite'
+  ...
+# Subtest: isEmail
+    # Subtest: accepts ordinary addresses
+    ok 1 - accepts ordinary addresses
+      ---
+      duration_ms: 0.153127
+      type: 'test'
+      ...
+    # Subtest: rejects addresses without a valid shape
+    ok 2 - rejects addresses without a valid shape
+      ---
+      duration_ms: 0.043568
+      type: 'test'
+      ...
+    # Subtest: rejects an address longer than 254 characters
+    ok 3 - rejects an address longer than 254 characters
+      ---
+      duration_ms: 0.035195
+      type: 'test'
+      ...
+    1..3
+ok 48 - isEmail
+  ---
+  duration_ms: 0.289969
+  type: 'suite'
+  ...
+# Subtest: isStrongEnoughPassword
+    # Subtest: accepts exactly 8 characters (the SRS minimum)
+    ok 1 - accepts exactly 8 characters (the SRS minimum)
+      ---
+      duration_ms: 0.053667
+      type: 'test'
+      ...
+    # Subtest: rejects 7 characters
+    ok 2 - rejects 7 characters
+      ---
+      duration_ms: 0.025339
+      type: 'test'
+      ...
+    # Subtest: accepts up to 200 characters and rejects more
+    ok 3 - accepts up to 200 characters and rejects more
+      ---
+      duration_ms: 0.029394
+      type: 'test'
+      ...
+    # Subtest: counts characters literally, without trimming spaces
+    ok 4 - counts characters literally, without trimming spaces
+      ---
+      duration_ms: 0.029499
+      type: 'test'
+      ...
+    1..4
+ok 49 - isStrongEnoughPassword
+  ---
+  duration_ms: 0.213178
+  type: 'suite'
+  ...
+# Subtest: isValidOtp
+    # Subtest: accepts exactly six digits
+    ok 1 - accepts exactly six digits
+      ---
+      duration_ms: 0.136074
+      type: 'test'
+      ...
+    # Subtest: rejects the wrong length
+    ok 2 - rejects the wrong length
+      ---
+      duration_ms: 0.043761
+      type: 'test'
+      ...
+    # Subtest: rejects non-digits and empty input
+    ok 3 - rejects non-digits and empty input
+      ---
+      duration_ms: 0.025543
+      type: 'test'
+      ...
+    1..3
+ok 50 - isValidOtp
+  ---
+  duration_ms: 0.252438
+  type: 'suite'
+  ...
+# Subtest: controlled values (SRS 4.2)
+    # Subtest: there are eight blood groups and O-negative is one of them
+    ok 1 - there are eight blood groups and O-negative is one of them
+      ---
+      duration_ms: 0.067089
+      type: 'test'
+      ...
+    # Subtest: there are four blood components
+    ok 2 - there are four blood components
+      ---
+      duration_ms: 0.059844
+      type: 'test'
+      ...
+    # Subtest: there are three organization types
+    ok 3 - there are three organization types
+      ---
+      duration_ms: 0.041558
+      type: 'test'
+      ...
+    # Subtest: there are five user roles
+    ok 4 - there are five user roles
+      ---
+      duration_ms: 0.037381
+      type: 'test'
+      ...
+    # Subtest: there are exactly two languages
+    ok 5 - there are exactly two languages
+      ---
+      duration_ms: 0.041185
+      type: 'test'
+      ...
+    # Subtest: there are four verification statuses (A-04)
+    ok 6 - there are four verification statuses (A-04)
+      ---
+      duration_ms: 0.053561
+      type: 'test'
+      ...
+    1..6
+ok 51 - controlled values (SRS 4.2)
+  ---
+  duration_ms: 0.408075
+  type: 'suite'
+  ...
+# Subtest: validateLogin
+    # Subtest: accepts an email identifier and a password
+    ok 1 - accepts an email identifier and a password
+      ---
+      duration_ms: 0.169353
+      type: 'test'
+      ...
+    # Subtest: accepts a mobile identifier in any common format
+    ok 2 - accepts a mobile identifier in any common format
+      ---
+      duration_ms: 0.085559
+      type: 'test'
+      ...
+    # Subtest: trims the identifier
+    ok 3 - trims the identifier
+      ---
+      duration_ms: 0.055572
+      type: 'test'
+      ...
+    # Subtest: rejects an identifier that is neither an email nor a mobile number
+    ok 4 - rejects an identifier that is neither an email nor a mobile number
+      ---
+      duration_ms: 0.187181
+      type: 'test'
+      ...
+    # Subtest: requires both identifier and password
+    ok 5 - requires both identifier and password
+      ---
+      duration_ms: 0.057862
+      type: 'test'
+      ...
+    # Subtest: treats non-string values as missing (NFR-SEC-04)
+    ok 6 - treats non-string values as missing (NFR-SEC-04)
+      ---
+      duration_ms: 0.059731
+      type: 'test'
+      ...
+    # Subtest: does not trim the password
+    ok 7 - does not trim the password
+      ---
+      duration_ms: 0.038992
+      type: 'test'
+      ...
+    1..7
+ok 52 - validateLogin
+  ---
+  duration_ms: 0.748891
+  type: 'suite'
+  ...
+# Subtest: validateOrganizationRegistration (FR-VER-01)
+    # Subtest: accepts a complete registration
+    ok 1 - accepts a complete registration
+      ---
+      duration_ms: 0.210026
+      type: 'test'
+      ...
+    # Subtest: accepts each organization type
+    ok 2 - accepts each organization type
+      ---
+      duration_ms: 0.06634
+      type: 'test'
+      ...
+    # Subtest: trims the submitted text values
+    ok 3 - trims the submitted text values
+      ---
+      duration_ms: 0.03977
+      type: 'test'
+      ...
+    # Subtest: requires the organization type and rejects an unknown one
+    ok 4 - requires the organization type and rejects an unknown one
+      ---
+      duration_ms: 0.046644
+      type: 'test'
+      ...
+    # Subtest: requires each of the nine SRS fields
+    ok 5 - requires each of the nine SRS fields
+      ---
+      duration_ms: 0.146966
+      type: 'test'
+      ...
+    # Subtest: rejects a too-short or too-long organization name
+    ok 6 - rejects a too-short or too-long organization name
+      ---
+      duration_ms: 0.042666
+      type: 'test'
+      ...
+    # Subtest: rejects a too-short address (it must be a Karachi address)
+    ok 7 - rejects a too-short address (it must be a Karachi address)
+      ---
+      duration_ms: 0.033923
+      type: 'test'
+      ...
+    # Subtest: rejects an invalid official phone number
+    ok 8 - rejects an invalid official phone number
+      ---
+      duration_ms: 0.028871
+      type: 'test'
+      ...
+    # Subtest: rejects an invalid official email address
+    ok 9 - rejects an invalid official email address
+      ---
+      duration_ms: 0.028278
+      type: 'test'
+      ...
+    # Subtest: rejects a too-short licence number
+    ok 10 - rejects a too-short licence number
+      ---
+      duration_ms: 0.025573
+      type: 'test'
+      ...
+    # Subtest: requires the representative name and designation
+    ok 11 - requires the representative name and designation
+      ---
+      duration_ms: 0.031883
+      type: 'test'
+      ...
+    # Subtest: rejects a password shorter than 8 characters (NFR-SEC-01)
+    ok 12 - rejects a password shorter than 8 characters (NFR-SEC-01)
+      ---
+      duration_ms: 0.027639
+      type: 'test'
+      ...
+    # Subtest: rejects a password confirmation that does not match
+    ok 13 - rejects a password confirmation that does not match
+      ---
+      duration_ms: 0.031657
+      type: 'test'
+      ...
+    1..13
+ok 53 - validateOrganizationRegistration (FR-VER-01)
+  ---
+  duration_ms: 0.885192
+  type: 'suite'
+  ...
+# Subtest: validateDonorSignup (FR-DON-01, DR-03)
+    # Subtest: accepts name, mobile, password and consent
+    ok 1 - accepts name, mobile, password and consent
+      ---
+      duration_ms: 0.175747
+      type: 'test'
+      ...
+    # Subtest: requires a name of at least two characters
+    ok 2 - requires a name of at least two characters
+      ---
+      duration_ms: 0.066416
+      type: 'test'
+      ...
+    # Subtest: requires a valid mobile number
+    ok 3 - requires a valid mobile number
+      ---
+      duration_ms: 0.056725
+      type: 'test'
+      ...
+    # Subtest: DR-03: registration is refused without explicit consent
+    ok 4 - DR-03: registration is refused without explicit consent
+      ---
+      duration_ms: 0.042255
+      type: 'test'
+      ...
+    # Subtest: DR-03: consent must be a real boolean, not the string 'true'
+    ok 5 - DR-03: consent must be a real boolean, not the string 'true'
+      ---
+      duration_ms: 0.024793
+      type: 'test'
+      ...
+    # Subtest: enforces the 8-character password rule (NFR-SEC-01)
+    ok 6 - enforces the 8-character password rule (NFR-SEC-01)
+      ---
+      duration_ms: 0.030374
+      type: 'test'
+      ...
+    # Subtest: rejects a confirmation that does not match
+    ok 7 - rejects a confirmation that does not match
+      ---
+      duration_ms: 0.034252
+      type: 'test'
+      ...
+    # Subtest: reports every missing field at once
+    ok 8 - reports every missing field at once
+      ---
+      duration_ms: 0.036835
+      type: 'test'
+      ...
+    1..8
+ok 54 - validateDonorSignup (FR-DON-01, DR-03)
+  ---
+  duration_ms: 0.565608
+  type: 'suite'
+  ...
+# Subtest: validatePasswordReset
+    # Subtest: accepts a matching new password
+    ok 1 - accepts a matching new password
+      ---
+      duration_ms: 0.082994
+      type: 'test'
+      ...
+    # Subtest: rejects a mismatch
+    ok 2 - rejects a mismatch
+      ---
+      duration_ms: 0.046968
+      type: 'test'
+      ...
+    # Subtest: rejects a short password
+    ok 3 - rejects a short password
+      ---
+      duration_ms: 0.027571
+      type: 'test'
+      ...
+    # Subtest: requires both entries
+    ok 4 - requires both entries
+      ---
+      duration_ms: 0.035746
+      type: 'test'
+      ...
+    1..4
+ok 55 - validatePasswordReset
+  ---
+  duration_ms: 0.240528
+  type: 'suite'
+  ...
+# Subtest: errorKey
+    # Subtest: maps a field error code to its dictionary key
+    ok 1 - maps a field error code to its dictionary key
+      ---
+      duration_ms: 0.045287
+      type: 'test'
+      ...
+    1..1
+ok 56 - errorKey
+  ---
+  duration_ms: 0.067905
+  type: 'suite'
+  ...
+# Subtest: normalizeQuery
+    # Subtest: trims, lower-cases and collapses whitespace
+    ok 1 - trims, lower-cases and collapses whitespace
+      ---
+      duration_ms: 0.107772
+      type: 'test'
+      ...
+    # Subtest: returns an empty string for non-strings
+    ok 2 - returns an empty string for non-strings
+      ---
+      duration_ms: 0.031098
+      type: 'test'
+      ...
+    1..2
+ok 57 - normalizeQuery
+  ---
+  duration_ms: 0.17102
+  type: 'suite'
+  ...
+# Subtest: matchesAccountQuery
+    # Subtest: matches a name case-insensitively
+    ok 1 - matches a name case-insensitively
+      ---
+      duration_ms: 0.139492
+      type: 'test'
+      ...
+    # Subtest: matches an email
+    ok 2 - matches an email
+      ---
+      duration_ms: 0.035943
+      type: 'test'
+      ...
+    # Subtest: matches a local and an international phone fragment
+    ok 3 - matches a local and an international phone fragment
+      ---
+      duration_ms: 0.091454
+      type: 'test'
+      ...
+    # Subtest: matches an organization name
+    ok 4 - matches an organization name
+      ---
+      duration_ms: 0.032443
+      type: 'test'
+      ...
+    # Subtest: an empty query matches every account
+    ok 5 - an empty query matches every account
+      ---
+      duration_ms: 0.030795
+      type: 'test'
+      ...
+    # Subtest: returns false when nothing matches
+    ok 6 - returns false when nothing matches
+      ---
+      duration_ms: 0.029542
+      type: 'test'
+      ...
+    # Subtest: treats regex and SQL wildcard characters as literal text
+    ok 7 - treats regex and SQL wildcard characters as literal text
+      ---
+      duration_ms: 0.02664
+      type: 'test'
+      ...
+    1..7
+ok 58 - matchesAccountQuery
+  ---
+  duration_ms: 0.461077
+  type: 'suite'
+  ...
+# Subtest: validateAccountAction
+    # Subtest: requires a user id
+    ok 1 - requires a user id
+      ---
+      duration_ms: 0.125238
+      type: 'test'
+      ...
+    # Subtest: requires an action
+    ok 2 - requires an action
+      ---
+      duration_ms: 0.02976
+      type: 'test'
+      ...
+    # Subtest: rejects an action outside the whitelist
+    ok 3 - rejects an action outside the whitelist
+      ---
+      duration_ms: 0.027402
+      type: 'test'
+      ...
+    # Subtest: accepts deactivate and reactivate
+    ok 4 - accepts deactivate and reactivate
+      ---
+      duration_ms: 0.041021
+      type: 'test'
+      ...
+    # Subtest: trims the user id
+    ok 5 - trims the user id
+      ---
+      duration_ms: 0.024694
+      type: 'test'
+      ...
+    1..5
+ok 59 - validateAccountAction
+  ---
+  duration_ms: 0.301352
+  type: 'suite'
+  ...
+# Subtest: canChangeAccountStatus
+    # Subtest: refuses to change your own account
+    ok 1 - refuses to change your own account
+      ---
+      duration_ms: 0.095821
+      type: 'test'
+      ...
+    # Subtest: refuses to deactivate the last active administrator
+    ok 2 - refuses to deactivate the last active administrator
+      ---
+      duration_ms: 0.029477
+      type: 'test'
+      ...
+    # Subtest: allows deactivating an administrator when another one stays active
+    ok 3 - allows deactivating an administrator when another one stays active
+      ---
+      duration_ms: 0.026186
+      type: 'test'
+      ...
+    # Subtest: allows deactivating a donor or an organization user
+    ok 4 - allows deactivating a donor or an organization user
+      ---
+      duration_ms: 0.030908
+      type: 'test'
+      ...
+    # Subtest: refuses to deactivate an already deactivated account
+    ok 5 - refuses to deactivate an already deactivated account
+      ---
+      duration_ms: 0.025006
+      type: 'test'
+      ...
+    # Subtest: allows reactivating a deactivated account
+    ok 6 - allows reactivating a deactivated account
+      ---
+      duration_ms: 0.021595
+      type: 'test'
+      ...
+    # Subtest: refuses to reactivate an account that is already active
+    ok 7 - refuses to reactivate an account that is already active
+      ---
+      duration_ms: 0.065354
+      type: 'test'
+      ...
+    1..7
+ok 60 - canChangeAccountStatus
+  ---
+  duration_ms: 0.350895
+  type: 'suite'
+  ...
+# Subtest: validateCampaignDecision
+    # Subtest: approving needs no reason
+    ok 1 - approving needs no reason
+      ---
+      duration_ms: 0.105416
+      type: 'test'
+      ...
+    # Subtest: requires a reason to reject or return
+    ok 2 - requires a reason to reject or return
+      ---
+      duration_ms: 0.063234
+      type: 'test'
+      ...
+    # Subtest: accepts a reason of three or more characters
+    ok 3 - accepts a reason of three or more characters
+      ---
+      duration_ms: 0.031759
+      type: 'test'
+      ...
+    # Subtest: rejects an unknown decision
+    ok 4 - rejects an unknown decision
+      ---
+      duration_ms: 0.033665
+      type: 'test'
+      ...
+    # Subtest: requires a campaign id
+    ok 5 - requires a campaign id
+      ---
+      duration_ms: 0.030328
+      type: 'test'
+      ...
+    1..5
+ok 61 - validateCampaignDecision
+  ---
+  duration_ms: 0.313904
+  type: 'suite'
+  ...
+# Subtest: campaign decision mapping
+    # Subtest: approve -> approved, reject -> rejected, return -> draft
+    ok 1 - approve -> approved, reject -> rejected, return -> draft
+      ---
+      duration_ms: 0.045983
+      type: 'test'
+      ...
+    # Subtest: only pending_approval is reviewable
+    ok 2 - only pending_approval is reviewable
+      ---
+      duration_ms: 0.043351
+      type: 'test'
+      ...
+    # Subtest: keeps the six SRS statuses
+    ok 3 - keeps the six SRS statuses
+      ---
+      duration_ms: 0.330476
+      type: 'test'
+      ...
+    # Subtest: maps statuses to badge tones
+    ok 4 - maps statuses to badge tones
+      ---
+      duration_ms: 0.040545
+      type: 'test'
+      ...
+    1..4
+ok 62 - campaign decision mapping
+  ---
+  duration_ms: 0.561093
+  type: 'suite'
+  ...
+# Subtest: type guards
+    # Subtest: isAccountAction accepts only deactivate/reactivate
+    ok 1 - isAccountAction accepts only deactivate/reactivate
+      ---
+      duration_ms: 0.240073
+      type: 'test'
+      ...
+    # Subtest: isCampaignDecision accepts only approve/reject/return
+    ok 2 - isCampaignDecision accepts only approve/reject/return
+      ---
+      duration_ms: 0.07622
+      type: 'test'
+      ...
+    1..2
+ok 63 - type guards
+  ---
+  duration_ms: 2.691901
+  type: 'suite'
+  ...
+# Subtest: normalizeAuditFilter
+    # Subtest: defaults to page 1, page size 50 and empty filters
+    ok 1 - defaults to page 1, page size 50 and empty filters
+      ---
+      duration_ms: 0.089559
+      type: 'test'
+      ...
+    # Subtest: trims values and accepts the first entry of an array
+    ok 2 - trims values and accepts the first entry of an array
+      ---
+      duration_ms: 0.046951
+      type: 'test'
+      ...
+    # Subtest: clamps invalid or negative pages to 1
+    ok 3 - clamps invalid or negative pages to 1
+      ---
+      duration_ms: 0.033757
+      type: 'test'
+      ...
+    1..3
+ok 64 - normalizeAuditFilter
+  ---
+  duration_ms: 0.212178
+  type: 'suite'
+  ...
+# Subtest: auditPageHref
+    # Subtest: preserves filters and adds the requested page
+    ok 1 - preserves filters and adds the requested page
+      ---
+      duration_ms: 0.230586
+      type: 'test'
+      ...
+    # Subtest: omits page 1 from the query
+    ok 2 - omits page 1 from the query
+      ---
+      duration_ms: 0.047776
+      type: 'test'
+      ...
+    1..2
+ok 65 - auditPageHref
+  ---
+  duration_ms: 0.310876
+  type: 'suite'
+  ...
+# Subtest: audit action labels
+    # Subtest: uses a dictionary key and a readable fallback
+    ok 1 - uses a dictionary key and a readable fallback
+      ---
+      duration_ms: 0.049928
+      type: 'test'
+      ...
+    1..1
+ok 66 - audit action labels
+  ---
+  duration_ms: 0.072498
+  type: 'suite'
+  ...
+# Subtest: validateFlagInput
+    # Subtest: accepts a campaign report with a reason
+    ok 1 - accepts a campaign report with a reason
+      ---
+      duration_ms: 0.092598
+      type: 'test'
+      ...
+    # Subtest: rejects an unknown entity type
+    ok 2 - rejects an unknown entity type
+      ---
+      duration_ms: 0.05912
+      type: 'test'
+      ...
+    # Subtest: requires an entity id and a reason of 3–500 characters
+    ok 3 - requires an entity id and a reason of 3–500 characters
+      ---
+      duration_ms: 0.042237
+      type: 'test'
+      ...
+    # Subtest: trims the reason before storing it
+    ok 4 - trims the reason before storing it
+      ---
+      duration_ms: 0.026352
+      type: 'test'
+      ...
+    1..4
+ok 67 - validateFlagInput
+  ---
+  duration_ms: 0.262633
+  type: 'suite'
+  ...
+# Subtest: validateFlagResolution
+    # Subtest: hiding requires a reason; dismissing does not
+    ok 1 - hiding requires a reason; dismissing does not
+      ---
+      duration_ms: 0.091995
+      type: 'test'
+      ...
+    # Subtest: accepts hide with a three-character reason
+    ok 2 - accepts hide with a three-character reason
+      ---
+      duration_ms: 0.027396
+      type: 'test'
+      ...
+    # Subtest: rejects an unknown action and a missing flag id
+    ok 3 - rejects an unknown action and a missing flag id
+      ---
+      duration_ms: 0.044368
+      type: 'test'
+      ...
+    1..3
+ok 68 - validateFlagResolution
+  ---
+  duration_ms: 0.198124
+  type: 'suite'
+  ...
+# Subtest: flag helpers
+    # Subtest: entity types and actions are the documented controlled values
+    ok 1 - entity types and actions are the documented controlled values
+      ---
+      duration_ms: 0.048453
+      type: 'test'
+      ...
+    # Subtest: only an open flag can be reviewed
+    ok 2 - only an open flag can be reviewed
+      ---
+      duration_ms: 0.029015
+      type: 'test'
+      ...
+    # Subtest: each entity type maps to its dictionary key
+    ok 3 - each entity type maps to its dictionary key
+      ---
+      duration_ms: 0.045211
+      type: 'test'
+      ...
+    # Subtest: action humanising is available for unknown audit actions
+    ok 4 - action humanising is available for unknown audit actions
+      ---
+      duration_ms: 0.037635
+      type: 'test'
+      ...
+    1..4
+ok 69 - flag helpers
+  ---
+  duration_ms: 0.303314
+  type: 'suite'
+  ...
+# Subtest: aggregateInventory
+    # Subtest: sums the same group + component across banks and records both banks
+    ok 1 - sums the same group + component across banks and records both banks
+      ---
+      duration_ms: 1.133898
+      type: 'test'
+      ...
+    # Subtest: counts only units inside the component's warning window as expiring
+    ok 2 - counts only units inside the component's warning window as expiring
+      ---
+      duration_ms: 0.150777
+      type: 'test'
+      ...
+    # Subtest: marks a row as low stock at or below the configured threshold
+    ok 3 - marks a row as low stock at or below the configured threshold
+      ---
+      duration_ms: 0.058376
+      type: 'test'
+      ...
+    # Subtest: ignores zero/negative availability and returns an empty list for no rows
+    ok 4 - ignores zero/negative availability and returns an empty list for no rows
+      ---
+      duration_ms: 0.054126
+      type: 'test'
+      ...
+    # Subtest: sorts by the SRS blood-group order and then the component order
+    ok 5 - sorts by the SRS blood-group order and then the component order
+      ---
+      duration_ms: 0.194389
+      type: 'test'
+      ...
+    1..5
+ok 70 - aggregateInventory
+  ---
+  duration_ms: 1.671267
+  type: 'suite'
+  ...
+# Subtest: summarizeBanks
+    # Subtest: one summary per bank, sorted by available quantity
+    ok 1 - one summary per bank, sorted by available quantity
+      ---
+      duration_ms: 0.160641
+      type: 'test'
+      ...
+    1..1
+ok 71 - summarizeBanks
+  ---
+  duration_ms: 0.199568
+  type: 'suite'
+  ...
+# Subtest: isLowStock
+    # Subtest: is inclusive at the threshold and rejects non-finite input
+    ok 1 - is inclusive at the threshold and rejects non-finite input
+      ---
+      duration_ms: 0.081658
+      type: 'test'
+      ...
+    1..1
+ok 72 - isLowStock
+  ---
+  duration_ms: 0.152712
+  type: 'suite'
+  ...
+# Subtest: pktToday
+    # Subtest: uses the Karachi calendar day, not the UTC day
+    ok 1 - uses the Karachi calendar day, not the UTC day
+      ---
+      duration_ms: 0.081788
+      type: 'test'
+      ...
+    1..1
+ok 73 - pktToday
+  ---
+  duration_ms: 0.112602
+  type: 'suite'
+  ...
+# Subtest: resolveReportRange
+    # Subtest: defaults to the last 30 PKT days
+    ok 1 - defaults to the last 30 PKT days
+      ---
+      duration_ms: 0.115475
+      type: 'test'
+      ...
+    # Subtest: accepts an explicit range and converts the PKT boundaries to UTC
+    ok 2 - accepts an explicit range and converts the PKT boundaries to UTC
+      ---
+      duration_ms: 0.113913
+      type: 'test'
+      ...
+    # Subtest: returns null for a reversed range
+    ok 3 - returns null for a reversed range
+      ---
+      duration_ms: 0.028758
+      type: 'test'
+      ...
+    # Subtest: falls back to the default window for an invalid `from`
+    ok 4 - falls back to the default window for an invalid `from`
+      ---
+      duration_ms: 0.033676
+      type: 'test'
+      ...
+    # Subtest: falls back to today when only an invalid `to` is supplied
+    ok 5 - falls back to today when only an invalid `to` is supplied
+      ---
+      duration_ms: 0.029913
+      type: 'test'
+      ...
+    1..5
+ok 74 - resolveReportRange
+  ---
+  duration_ms: 0.375704
+  type: 'suite'
+  ...
+# Subtest: isReportTab
+    # Subtest: accepts only the three A-07 tabs
+    ok 1 - accepts only the three A-07 tabs
+      ---
+      duration_ms: 0.041974
+      type: 'test'
+      ...
+    1..1
+ok 75 - isReportTab
+  ---
+  duration_ms: 0.06627
+  type: 'suite'
+  ...
+# Subtest: validateAdminSettings
+    # Subtest: accepts the default configuration
+    ok 1 - accepts the default configuration
+      ---
+      duration_ms: 0.462717
+      type: 'test'
+      ...
+    # Subtest: rejects an out-of-range distance
+    ok 2 - rejects an out-of-range distance
+      ---
+      duration_ms: 0.115289
+      type: 'test'
+      ...
+    # Subtest: rejects weights that do not add up to 100%
+    ok 3 - rejects weights that do not add up to 100%
+      ---
+      duration_ms: 0.058775
+      type: 'test'
+      ...
+    # Subtest: rejects an empty area list, duplicate English names and bad coordinates
+    ok 4 - rejects an empty area list, duplicate English names and bad coordinates
+      ---
+      duration_ms: 0.209648
+      type: 'test'
+      ...
+    # Subtest: rejects a compatibility matrix with a missing donor group
+    ok 5 - rejects a compatibility matrix with a missing donor group
+      ---
+      duration_ms: 0.062337
+      type: 'test'
+      ...
+    # Subtest: rejects unknown blood groups in a compatibility row
+    ok 6 - rejects unknown blood groups in a compatibility row
+      ---
+      duration_ms: 0.040241
+      type: 'test'
+      ...
+    # Subtest: rejects an expiry warning window outside 0–365 days
+    ok 7 - rejects an expiry warning window outside 0–365 days
+      ---
+      duration_ms: 0.043129
+      type: 'test'
+      ...
+    1..7
+ok 76 - validateAdminSettings
+  ---
+  duration_ms: 1.07077
+  type: 'suite'
+  ...
+# Subtest: validateBatchInput - FR-INV-01 / DR-01
+    # Subtest: accepts a complete batch and parses the date as end of day PKT
+    ok 1 - accepts a complete batch and parses the date as end of day PKT
+      ---
+      duration_ms: 0.300863
+      type: 'test'
+      ...
+    # Subtest: rejects a negative quantity
+    ok 2 - rejects a negative quantity
+      ---
+      duration_ms: 0.061258
+      type: 'test'
+      ...
+    # Subtest: rejects a fractional quantity
+    ok 3 - rejects a fractional quantity
+      ---
+      duration_ms: 0.035181
+      type: 'test'
+      ...
+    # Subtest: rejects a past expiry date
+    ok 4 - rejects a past expiry date
+      ---
+      duration_ms: 0.038927
+      type: 'test'
+      ...
+    # Subtest: rejects unknown controlled values (SRS 4.2)
+    ok 5 - rejects unknown controlled values (SRS 4.2)
+      ---
+      duration_ms: 0.042654
+      type: 'test'
+      ...
+    # Subtest: editing accepts an unchanged past expiry but not a newly typed one
+    ok 6 - editing accepts an unchanged past expiry but not a newly typed one
+      ---
+      duration_ms: 0.047934
+      type: 'test'
+      ...
+    1..6
+ok 77 - validateBatchInput - FR-INV-01 / DR-01
+  ---
+  duration_ms: 0.595
+  type: 'suite'
+  ...
+# Subtest: availability - FR-INV-02 / FR-INV-04 / FR-INV-08 (4.8)
+    # Subtest: counts only active, unexpired holds
+    ok 1 - counts only active, unexpired holds
+      ---
+      duration_ms: 0.099714
+      type: 'test'
+      ...
+    # Subtest: available = units - active holds, never negative
+    ok 2 - available = units - active holds, never negative
+      ---
+      duration_ms: 0.043728
+      type: 'test'
+      ...
+    # Subtest: only approved, unexpired, unreserved stock of a verified bank counts
+    ok 3 - only approved, unexpired, unreserved stock of a verified bank counts
+      ---
+      duration_ms: 0.07532
+      type: 'test'
+      ...
+    1..3
+ok 78 - availability - FR-INV-02 / FR-INV-04 / FR-INV-08 (4.8)
+  ---
+  duration_ms: 0.269527
+  type: 'suite'
+  ...
+# Subtest: movements - FR-INV-03 / FR-INV-05 / FR-INV-06 / A-08
+    # Subtest: signs the quantity by movement type
+    ok 1 - signs the quantity by movement type
+      ---
+      duration_ms: 0.063624
+      type: 'test'
+      ...
+    # Subtest: reservations change availability, not physical units
+    ok 2 - reservations change availability, not physical units
+      ---
+      duration_ms: 0.035477
+      type: 'test'
+      ...
+    # Subtest: a movement can never drive the quantity below zero (DR-01)
+    ok 3 - a movement can never drive the quantity below zero (DR-01)
+      ---
+      duration_ms: 0.040219
+      type: 'test'
+      ...
+    # Subtest: formats the B-04 summary values
+    ok 4 - formats the B-04 summary values
+      ---
+      duration_ms: 0.040343
+      type: 'test'
+      ...
+    1..4
+ok 79 - movements - FR-INV-03 / FR-INV-05 / FR-INV-06 / A-08
+  ---
+  duration_ms: 0.225749
+  type: 'suite'
+  ...
+# Subtest: manual movements - 4.4
+    # Subtest: issue and discard are limited to the units held
+    ok 1 - issue and discard are limited to the units held
+      ---
+      duration_ms: 0.19835
+      type: 'test'
+      ...
+    # Subtest: zero units is not a removal
+    ok 2 - zero units is not a removal
+      ---
+      duration_ms: 0.05186
+      type: 'test'
+      ...
+    # Subtest: a correction needs a reason and sets an absolute total
+    ok 3 - a correction needs a reason and sets an absolute total
+      ---
+      duration_ms: 0.081764
+      type: 'test'
+      ...
+    # Subtest: expire clears the batch and refuses an empty one
+    ok 4 - expire clears the batch and refuses an empty one
+      ---
+      duration_ms: 0.043627
+      type: 'test'
+      ...
+    1..4
+ok 80 - manual movements - 4.4
+  ---
+  duration_ms: 0.437979
+  type: 'suite'
+  ...
+# Subtest: reservations - FR-INV-04 / A-10
+    # Subtest: cannot reserve more than is free
+    ok 1 - cannot reserve more than is free
+      ---
+      duration_ms: 0.087219
+      type: 'test'
+      ...
+    # Subtest: hold defaults to 6 hours and is limited to 1-72
+    ok 2 - hold defaults to 6 hours and is limited to 1-72
+      ---
+      duration_ms: 0.037957
+      type: 'test'
+      ...
+    # Subtest: hold end is exactly six hours later by default
+    ok 3 - hold end is exactly six hours later by default
+      ---
+      duration_ms: 0.038403
+      type: 'test'
+      ...
+    1..3
+ok 81 - reservations - FR-INV-04 / A-10
+  ---
+  duration_ms: 0.212437
+  type: 'suite'
+  ...
+# Subtest: transfers - FR-INV-06 / A-11
+    # Subtest: requires a receiving bank
+    ok 1 - requires a receiving bank
+      ---
+      duration_ms: 0.077603
+      type: 'test'
+      ...
+    # Subtest: cannot send more than the batch holds
+    ok 2 - cannot send more than the batch holds
+      ---
+      duration_ms: 0.025952
+      type: 'test'
+      ...
+    # Subtest: accepts a valid transfer
+    ok 3 - accepts a valid transfer
+      ---
+      duration_ms: 0.02867
+      type: 'test'
+      ...
+    1..3
+ok 82 - transfers - FR-INV-06 / A-11
+  ---
+  duration_ms: 0.166171
+  type: 'suite'
+  ...
+# Subtest: diffBatch - FR-INV-03
+    # Subtest: reports nothing when nothing changed
+    ok 1 - reports nothing when nothing changed
+      ---
+      duration_ms: 0.156495
+      type: 'test'
+      ...
+    # Subtest: reports units, status and expiry changes
+    ok 2 - reports units, status and expiry changes
+      ---
+      duration_ms: 0.063291
+      type: 'test'
+      ...
+    1..2
+ok 83 - diffBatch - FR-INV-03
+  ---
+  duration_ms: 0.267121
+  type: 'suite'
+  ...
+# Subtest: expiry warning windows - FR-MON-01 / A-31
+    # Subtest: uses the SRS defaults: platelets 2, whole blood 7, red cells 7, plasma 30
+    ok 1 - uses the SRS defaults: platelets 2, whole blood 7, red cells 7, plasma 30
+      ---
+      duration_ms: 0.049394
+      type: 'test'
+      ...
+    # Subtest: a bank can override one component without touching the others
+    ok 2 - a bank can override one component without touching the others
+      ---
+      duration_ms: 0.045551
+      type: 'test'
+      ...
+    # Subtest: platelets expiring tomorrow warn, red cells 20 days out do not
+    ok 3 - platelets expiring tomorrow warn, red cells 20 days out do not
+      ---
+      duration_ms: 0.055448
+      type: 'test'
+      ...
+    # Subtest: an already expired batch is not 'expiring soon'
+    ok 4 - an already expired batch is not 'expiring soon'
+      ---
+      duration_ms: 0.037367
+      type: 'test'
+      ...
+    # Subtest: an override widens the window
+    ok 5 - an override widens the window
+      ---
+      duration_ms: 0.038031
+      type: 'test'
+      ...
+    1..5
+ok 84 - expiry warning windows - FR-MON-01 / A-31
+  ---
+  duration_ms: 0.283332
+  type: 'suite'
+  ...
+# Subtest: low stock - FR-MON-03 / FR-MON-04 / A-05
+    # Subtest: defaults to 5 units where the bank set nothing
+    ok 1 - defaults to 5 units where the bank set nothing
+      ---
+      duration_ms: 0.162225
+      type: 'test'
+      ...
+    # Subtest: uses the bank's own threshold
+    ok 2 - uses the bank's own threshold
+      ---
+      duration_ms: 0.041178
+      type: 'test'
+      ...
+    # Subtest: alerts AT or BELOW the threshold, not only below
+    ok 3 - alerts AT or BELOW the threshold, not only below
+      ---
+      duration_ms: 0.036672
+      type: 'test'
+      ...
+    1..3
+ok 85 - low stock - FR-MON-03 / FR-MON-04 / A-05
+  ---
+  duration_ms: 0.286283
+  type: 'suite'
+  ...
+# Subtest: alert identity and the 24-hour rule - FR-MON-05 / A-32
+    # Subtest: expiry alerts are per batch; low-stock alerts are per group + component
+    ok 1 - expiry alerts are per batch; low-stock alerts are per group + component
+      ---
+      duration_ms: 0.090565
+      type: 'test'
+      ...
+    # Subtest: a first alert always raises
+    ok 2 - a first alert always raises
+      ---
+      duration_ms: 0.05006
+      type: 'test'
+      ...
+    # Subtest: the same alert does not repeat within 24 hours
+    ok 3 - the same alert does not repeat within 24 hours
+      ---
+      duration_ms: 0.038475
+      type: 'test'
+      ...
+    1..3
+ok 86 - alert identity and the 24-hour rule - FR-MON-05 / A-32
+  ---
+  duration_ms: 0.248823
+  type: 'suite'
+  ...
+# Subtest: sweep timing - FR-MON-06
+    # Subtest: sweeps when no sweep has run yet
+    ok 1 - sweeps when no sweep has run yet
+      ---
+      duration_ms: 0.058781
+      type: 'test'
+      ...
+    # Subtest: does not sweep again within the hour
+    ok 2 - does not sweep again within the hour
+      ---
+      duration_ms: 0.029103
+      type: 'test'
+      ...
+    # Subtest: sweeps once an hour has passed
+    ok 3 - sweeps once an hour has passed
+      ---
+      duration_ms: 0.021292
+      type: 'test'
+      ...
+    1..3
+ok 87 - sweep timing - FR-MON-06
+  ---
+  duration_ms: 0.14619
+  type: 'suite'
+  ...
+# Subtest: B-05 settings validation - FR-MON-01 / FR-MON-03
+    # Subtest: an empty threshold box means 'use the default'
+    ok 1 - an empty threshold box means 'use the default'
+      ---
+      duration_ms: 0.163211
+      type: 'test'
+      ...
+    # Subtest: fills the warning windows with the defaults when left empty
+    ok 2 - fills the warning windows with the defaults when left empty
+      ---
+      duration_ms: 0.041038
+      type: 'test'
+      ...
+    # Subtest: accepts a valid threshold and window
+    ok 3 - accepts a valid threshold and window
+      ---
+      duration_ms: 0.04556
+      type: 'test'
+      ...
+    # Subtest: rejects a negative threshold and an absurd window
+    ok 4 - rejects a negative threshold and an absurd window
+      ---
+      duration_ms: 0.116881
+      type: 'test'
+      ...
+    1..4
+ok 88 - B-05 settings validation - FR-MON-01 / FR-MON-03
+  ---
+  duration_ms: 0.406759
+  type: 'suite'
+  ...
+# Subtest: Karachi time helpers
+    # Subtest: 10:00 Karachi is 05:00 UTC
+    ok 1 - 10:00 Karachi is 05:00 UTC
+      ---
+      duration_ms: 0.138712
+      type: 'test'
+      ...
+    # Subtest: round trip back to the Karachi date and time
+    ok 2 - round trip back to the Karachi date and time
+      ---
+      duration_ms: 0.080746
+      type: 'test'
+      ...
+    # Subtest: bad input gives null
+    ok 3 - bad input gives null
+      ---
+      duration_ms: 0.095367
+      type: 'test'
+      ...
+    # Subtest: a campaign with no end time lasts until the end of its Karachi day
+    ok 4 - a campaign with no end time lasts until the end of its Karachi day
+      ---
+      duration_ms: 0.110432
+      type: 'test'
+      ...
+    # Subtest: a stated end time wins
+    ok 5 - a stated end time wins
+      ---
+      duration_ms: 0.035675
+      type: 'test'
+      ...
+    1..5
+ok 89 - Karachi time helpers
+  ---
+  duration_ms: 0.520495
+  type: 'suite'
+  ...
+# Subtest: O-01 create / submit validation (FR-CAM-01, FR-CAM-02)
+    # Subtest: a complete form is accepted for draft and for submit
+    ok 1 - a complete form is accepted for draft and for submit
+      ---
+      duration_ms: 0.330834
+      type: 'test'
+      ...
+    # Subtest: the start time is stored as the Karachi instant
+    ok 2 - the start time is stored as the Karachi instant
+      ---
+      duration_ms: 0.049741
+      type: 'test'
+      ...
+    # Subtest: English title is always required
+    ok 3 - English title is always required
+      ---
+      duration_ms: 0.068184
+      type: 'test'
+      ...
+    # Subtest: a draft needs the title, date, time, venue and area; a submission also needs the Urdu title, a description and a contact phone
+    ok 4 - a draft needs the title, date, time, venue and area; a submission also needs the Urdu title, a description and a contact phone
+      ---
+      duration_ms: 0.080734
+      type: 'test'
+      ...
+    # Subtest: title needs 3 characters and venue 5
+    ok 5 - title needs 3 characters and venue 5
+      ---
+      duration_ms: 0.123474
+      type: 'test'
+      ...
+    # Subtest: title and venue have length limits
+    ok 6 - title and venue have length limits
+      ---
+      duration_ms: 0.069591
+      type: 'test'
+      ...
+    # Subtest: a past date or a time already gone today is refused
+    ok 7 - a past date or a time already gone today is refused
+      ---
+      duration_ms: 0.049851
+      type: 'test'
+      ...
+    # Subtest: bad date and bad time are named separately
+    ok 8 - bad date and bad time are named separately
+      ---
+      duration_ms: 0.091217
+      type: 'test'
+      ...
+    # Subtest: area must be on the Karachi list
+    ok 9 - area must be on the Karachi list
+      ---
+      duration_ms: 0.040917
+      type: 'test'
+      ...
+    # Subtest: contact phone must be a Pakistani number; email must look like one
+    ok 10 - contact phone must be a Pakistani number; email must look like one
+      ---
+      duration_ms: 0.059498
+      type: 'test'
+      ...
+    # Subtest: target groups: empty or 'all' means every group; one or many valid groups; junk refused
+    ok 11 - target groups: empty or 'all' means every group; one or many valid groups; junk refused
+      ---
+      duration_ms: 0.076279
+      type: 'test'
+      ...
+    1..11
+ok 90 - O-01 create / submit validation (FR-CAM-01, FR-CAM-02)
+  ---
+  duration_ms: 1.152992
+  type: 'suite'
+  ...
+# Subtest: status rules (FR-CAM-02, FR-CAM-08, A-29)
+    # Subtest: only a Draft can be submitted
+    ok 1 - only a Draft can be submitted
+      ---
+      duration_ms: 0.125235
+      type: 'test'
+      ...
+    # Subtest: Draft and Approved can be edited; nothing else
+    ok 2 - Draft and Approved can be edited; nothing else
+      ---
+      duration_ms: 0.049782
+      type: 'test'
+      ...
+    # Subtest: Draft, Pending and Approved can be cancelled
+    ok 3 - Draft, Pending and Approved can be cancelled
+      ---
+      duration_ms: 0.082467
+      type: 'test'
+      ...
+    # Subtest: outcomes: Completed always; Approved only once started; never Draft or Pending
+    ok 4 - outcomes: Completed always; Approved only once started; never Draft or Pending
+      ---
+      duration_ms: 0.064951
+      type: 'test'
+      ...
+    # Subtest: changing date, time, venue, area or description counts as material
+    ok 5 - changing date, time, venue, area or description counts as material
+      ---
+      duration_ms: 0.081378
+      type: 'test'
+      ...
+    # Subtest: whitespace-only differences and the same values are not material
+    ok 6 - whitespace-only differences and the same values are not material
+      ---
+      duration_ms: 0.036392
+      type: 'test'
+      ...
+    # Subtest: a material edit of an Approved campaign goes back to Pending Approval
+    ok 7 - a material edit of an Approved campaign goes back to Pending Approval
+      ---
+      duration_ms: 0.222774
+      type: 'test'
+      ...
+    # Subtest: a minor edit of an Approved campaign stays Approved; a Draft stays a Draft
+    ok 8 - a minor edit of an Approved campaign stays Approved; a Draft stays a Draft
+      ---
+      duration_ms: 0.041206
+      type: 'test'
+      ...
+    1..8
+ok 91 - status rules (FR-CAM-02, FR-CAM-08, A-29)
+  ---
+  duration_ms: 0.793247
+  type: 'suite'
+  ...
+# Subtest: what donors see (FR-CAM-03, FR-CAM-04, A-29, FR-VER-03)
+    # Subtest: an Approved campaign of a verified organization is visible
+    ok 1 - an Approved campaign of a verified organization is visible
+      ---
+      duration_ms: 0.0864
+      type: 'test'
+      ...
+    # Subtest: Draft, first-time Pending, Rejected, Cancelled and Completed are hidden
+    ok 2 - Draft, first-time Pending, Rejected, Cancelled and Completed are hidden
+      ---
+      duration_ms: 0.056605
+      type: 'test'
+      ...
+    # Subtest: an edited campaign shows its last approved version while it waits
+    ok 3 - an edited campaign shows its last approved version while it waits
+      ---
+      duration_ms: 0.03554
+      type: 'test'
+      ...
+    # Subtest: an organization that is no longer verified disappears from donors' view
+    ok 4 - an organization that is no longer verified disappears from donors' view
+      ---
+      duration_ms: 0.033851
+      type: 'test'
+      ...
+    # Subtest: the upcoming list drops finished campaigns and sorts soonest first
+    ok 5 - the upcoming list drops finished campaigns and sorts soonest first
+      ---
+      duration_ms: 0.14465
+      type: 'test'
+      ...
+    # Subtest: a campaign under way now is still listed
+    ok 6 - a campaign under way now is still listed
+      ---
+      duration_ms: 0.033604
+      type: 'test'
+      ...
+    1..6
+ok 92 - what donors see (FR-CAM-03, FR-CAM-04, A-29, FR-VER-03)
+  ---
+  duration_ms: 0.454115
+  type: 'suite'
+  ...
+# Subtest: D-05 filters (FR-CAM-05)
+    # Subtest: blank filters keep everything
+    ok 1 - blank filters keep everything
+      ---
+      duration_ms: 0.09761
+      type: 'test'
+      ...
+    # Subtest: area
+    ok 2 - area
+      ---
+      duration_ms: 0.040157
+      type: 'test'
+      ...
+    # Subtest: blood group: a drive for all groups matches everyone, a targeted one only its groups
+    ok 3 - blood group: a drive for all groups matches everyone, a targeted one only its groups
+      ---
+      duration_ms: 0.04675
+      type: 'test'
+      ...
+    # Subtest: date means on or after, by Karachi day
+    ok 4 - date means on or after, by Karachi day
+      ---
+      duration_ms: 0.060705
+      type: 'test'
+      ...
+    # Subtest: a nonsense date is ignored, not an error
+    ok 5 - a nonsense date is ignored, not an error
+      ---
+      duration_ms: 0.025579
+      type: 'test'
+      ...
+    # Subtest: search looks at title, venue, area and organizer, ignoring case
+    ok 6 - search looks at title, venue, area and organizer, ignoring case
+      ---
+      duration_ms: 0.069972
+      type: 'test'
+      ...
+    # Subtest: filters combine
+    ok 7 - filters combine
+      ---
+      duration_ms: 0.042321
+      type: 'test'
+      ...
+    1..7
+ok 93 - D-05 filters (FR-CAM-05)
+  ---
+  duration_ms: 0.514141
+  type: 'suite'
+  ...
+# Subtest: O-03 outcome validation (FR-CAM-09, FR-DON-04)
+    # Subtest: valid counts with no phone
+    ok 1 - valid counts with no phone
+      ---
+      duration_ms: 0.235224
+      type: 'test'
+      ...
+    # Subtest: valid counts with a phone are normalised
+    ok 2 - valid counts with a phone are normalised
+      ---
+      duration_ms: 0.10723
+      type: 'test'
+      ...
+    # Subtest: both counts must be whole numbers, zero allowed
+    ok 3 - both counts must be whole numbers, zero allowed
+      ---
+      duration_ms: 0.105574
+      type: 'test'
+      ...
+    # Subtest: donations cannot exceed attendees
+    ok 4 - donations cannot exceed attendees
+      ---
+      duration_ms: 0.044431
+      type: 'test'
+      ...
+    # Subtest: donations cannot fall below the donors already recorded
+    ok 5 - donations cannot fall below the donors already recorded
+      ---
+      duration_ms: 0.043306
+      type: 'test'
+      ...
+    # Subtest: a phone that is not a Pakistani mobile is refused
+    ok 6 - a phone that is not a Pakistani mobile is refused
+      ---
+      duration_ms: 0.052752
+      type: 'test'
+      ...
+    1..6
+ok 94 - O-03 outcome validation (FR-CAM-09, FR-DON-04)
+  ---
+  duration_ms: 0.687895
+  type: 'suite'
+  ...
+# Subtest: notification wording is stored in both languages (NFR-LOC-01)
+    # Subtest: approved notice
+    ok 1 - approved notice
+      ---
+      duration_ms: 0.221697
+      type: 'test'
+      ...
+    # Subtest: cancelled notice
+    ok 2 - cancelled notice
+      ---
+      duration_ms: 0.07461
+      type: 'test'
+      ...
+    1..2
+ok 95 - notification wording is stored in both languages (NFR-LOC-01)
+  ---
+  duration_ms: 0.339232
+  type: 'suite'
+  ...
+# Subtest: D-03 profile validation (FR-DON-02, FR-DON-05, A-18)
+    # Subtest: a complete profile is accepted
+    ok 1 - a complete profile is accepted
+      ---
+      duration_ms: 0.158714
+      type: 'test'
+      ...
+    # Subtest: blood group is required and must be one of the eight
+    ok 2 - blood group is required and must be one of the eight
+      ---
+      duration_ms: 0.202544
+      type: 'test'
+      ...
+    # Subtest: area must be on the administrator's Karachi list
+    ok 3 - area must be on the administrator's Karachi list
+      ---
+      duration_ms: 0.058956
+      type: 'test'
+      ...
+    # Subtest: at least one contact channel must stay on
+    ok 4 - at least one contact channel must stay on
+      ---
+      duration_ms: 0.036373
+      type: 'test'
+      ...
+    # Subtest: SMS or WhatsApp alone is enough
+    ok 5 - SMS or WhatsApp alone is enough
+      ---
+      duration_ms: 0.036468
+      type: 'test'
+      ...
+    # Subtest: language must be English or Urdu
+    ok 6 - language must be English or Urdu
+      ---
+      duration_ms: 0.03563
+      type: 'test'
+      ...
+    # Subtest: availability must be available or not available
+    ok 7 - availability must be available or not available
+      ---
+      duration_ms: 0.032275
+      type: 'test'
+      ...
+    # Subtest: several problems are all reported at once
+    ok 8 - several problems are all reported at once
+      ---
+      duration_ms: 0.033151
+      type: 'test'
+      ...
+    # Subtest: form-style values on/true/1 count as ticked, anything else does not
+    ok 9 - form-style values on/true/1 count as ticked, anything else does not
+      ---
+      duration_ms: 0.067541
+      type: 'test'
+      ...
+    1..9
+ok 96 - D-03 profile validation (FR-DON-02, FR-DON-05, A-18)
+  ---
+  duration_ms: 0.764303
+  type: 'suite'
+  ...
+# Subtest: D-04 past donation validation (FR-DON-03)
+    # Subtest: a past date with a place is accepted
+    ok 1 - a past date with a place is accepted
+      ---
+      duration_ms: 0.229898
+      type: 'test'
+      ...
+    # Subtest: today is accepted, tomorrow is not
+    ok 2 - today is accepted, tomorrow is not
+      ---
+      duration_ms: 0.054473
+      type: 'test'
+      ...
+    # Subtest: the Karachi day decides, not UTC (19:30 UTC is already the next day in Karachi)
+    ok 3 - the Karachi day decides, not UTC (19:30 UTC is already the next day in Karachi)
+      ---
+      duration_ms: 0.038045
+      type: 'test'
+      ...
+    # Subtest: impossible or malformed dates are refused
+    ok 4 - impossible or malformed dates are refused
+      ---
+      duration_ms: 0.051712
+      type: 'test'
+      ...
+    # Subtest: place is required and limited to 120 characters
+    ok 5 - place is required and limited to 120 characters
+      ---
+      duration_ms: 0.384227
+      type: 'test'
+      ...
+    # Subtest: isIsoDate checks real calendar days (leap years included)
+    ok 6 - isIsoDate checks real calendar days (leap years included)
+      ---
+      duration_ms: 0.085983
+      type: 'test'
+      ...
+    1..6
+ok 97 - D-04 past donation validation (FR-DON-03)
+  ---
+  duration_ms: 3.194783
+  type: 'suite'
+  ...
+# Subtest: D-04 history summary (FR-DON-03/04, A-19)
+    # Subtest: the total counts self reported and recorded-by-organization donations alike
+    ok 1 - the total counts self reported and recorded-by-organization donations alike
+      ---
+      duration_ms: 0.108822
+      type: 'test'
+      ...
+    # Subtest: newest first, and the last donation date is the newest
+    ok 2 - newest first, and the last donation date is the newest
+      ---
+      duration_ms: 0.046906
+      type: 'test'
+      ...
+    # Subtest: an empty history has total 0 and no last date
+    ok 3 - an empty history has total 0 and no last date
+      ---
+      duration_ms: 0.042815
+      type: 'test'
+      ...
+    # Subtest: same-day entries keep a stable order
+    ok 4 - same-day entries keep a stable order
+      ---
+      duration_ms: 0.038916
+      type: 'test'
+      ...
+    # Subtest: the input list is not modified
+    ok 5 - the input list is not modified
+      ---
+      duration_ms: 0.028441
+      type: 'test'
+      ...
+    1..5
+ok 98 - D-04 history summary (FR-DON-03/04, A-19)
+  ---
+  duration_ms: 0.328452
+  type: 'suite'
+  ...
+# Subtest: D-04 reminder (FR-DON-06)
+    # Subtest: empty means off
+    ok 1 - empty means off
+      ---
+      duration_ms: 0.101171
+      type: 'test'
+      ...
+    # Subtest: 1 to 365 whole days are accepted, as text or number
+    ok 2 - 1 to 365 whole days are accepted, as text or number
+      ---
+      duration_ms: 0.078502
+      type: 'test'
+      ...
+    # Subtest: 0, 366, decimals, negatives and words are refused
+    ok 3 - 0, 366, decimals, negatives and words are refused
+      ---
+      duration_ms: 0.057729
+      type: 'test'
+      ...
+    # Subtest: date arithmetic is whole calendar days
+    ok 4 - date arithmetic is whole calendar days
+      ---
+      duration_ms: 0.067747
+      type: 'test'
+      ...
+    # Subtest: due on the due date, not before
+    ok 5 - due on the due date, not before
+      ---
+      duration_ms: 0.055015
+      type: 'test'
+      ...
+    # Subtest: sent once per last donation, and again after a newer donation
+    ok 6 - sent once per last donation, and again after a newer donation
+      ---
+      duration_ms: 0.031423
+      type: 'test'
+      ...
+    # Subtest: never due without a donation or without a reminder setting
+    ok 7 - never due without a donation or without a reminder setting
+      ---
+      duration_ms: 0.029391
+      type: 'test'
+      ...
+    1..7
+ok 99 - D-04 reminder (FR-DON-06)
+  ---
+  duration_ms: 0.484449
+  type: 'suite'
+  ...
+# Subtest: FR-CAM-06 who is told about an approved campaign (A-21)
+    # Subtest: a nearby donor who wants campaign notices is told
+    ok 1 - a nearby donor who wants campaign notices is told
+      ---
+      duration_ms: 0.158079
+      type: 'test'
+      ...
+    # Subtest: turning campaign notices off stops it
+    ok 2 - turning campaign notices off stops it
+      ---
+      duration_ms: 0.032519
+      type: 'test'
+      ...
+    # Subtest: a donor of another blood group is not told when the drive targets specific groups
+    ok 3 - a donor of another blood group is not told when the drive targets specific groups
+      ---
+      duration_ms: 0.03507
+      type: 'test'
+      ...
+    # Subtest: an empty target list means every group
+    ok 4 - an empty target list means every group
+      ---
+      duration_ms: 0.025908
+      type: 'test'
+      ...
+    # Subtest: a donor farther than the limit is not told
+    ok 5 - a donor farther than the limit is not told
+      ---
+      duration_ms: 0.024225
+      type: 'test'
+      ...
+    # Subtest: unknown or missing areas never notify
+    ok 6 - unknown or missing areas never notify
+      ---
+      duration_ms: 0.028106
+      type: 'test'
+      ...
+    # Subtest: a deleted or suspended account is never told
+    ok 7 - a deleted or suspended account is never told
+      ---
+      duration_ms: 0.023869
+      type: 'test'
+      ...
+    # Subtest: a donor with no blood group is skipped for targeted drives only
+    ok 8 - a donor with no blood group is skipped for targeted drives only
+      ---
+      duration_ms: 0.033071
+      type: 'test'
+      ...
+    # Subtest: haversine: zero for the same point, about 111 km per degree of latitude
+    ok 9 - haversine: zero for the same point, about 111 km per degree of latitude
+      ---
+      duration_ms: 0.036708
+      type: 'test'
+      ...
+    1..9
+ok 100 - FR-CAM-06 who is told about an approved campaign (A-21)
+  ---
+  duration_ms: 0.475512
+  type: 'suite'
+  ...
+# Subtest: FR-DON-05 account deletion
+    # Subtest: a deleted donor keeps no name or phone
+    ok 1 - a deleted donor keeps no name or phone
+      ---
+      duration_ms: 0.080535
+      type: 'test'
+      ...
+    # Subtest: two different donors never collide on the anonymized phone
+    ok 2 - two different donors never collide on the anonymized phone
+      ---
+      duration_ms: 0.027003
+      type: 'test'
+      ...
+    1..2
+ok 101 - FR-DON-05 account deletion
+  ---
+  duration_ms: 0.134626
+  type: 'suite'
+  ...
+# Subtest: Karachi time helpers
+    # Subtest: pktDate and pktTime shift UTC by five hours
+    ok 1 - pktDate and pktTime shift UTC by five hours
+      ---
+      duration_ms: 0.078816
+      type: 'test'
+      ...
+    # Subtest: pktToInstant converts what was typed in Karachi to a real instant
+    ok 2 - pktToInstant converts what was typed in Karachi to a real instant
+      ---
+      duration_ms: 0.175252
+      type: 'test'
+      ...
+    # Subtest: pktToInstant rejects impossible dates and bad shapes
+    ok 3 - pktToInstant rejects impossible dates and bad shapes
+      ---
+      duration_ms: 0.080286
+      type: 'test'
+      ...
+    # Subtest: toDateTimeLocal round-trips with pktToInstant
+    ok 4 - toDateTimeLocal round-trips with pktToInstant
+      ---
+      duration_ms: 0.053587
+      type: 'test'
+      ...
+    # Subtest: isCalendarDate
+    ok 5 - isCalendarDate
+      ---
+      duration_ms: 0.072075
+      type: 'test'
+      ...
+    1..5
+ok 102 - Karachi time helpers
+  ---
+  duration_ms: 0.531983
+  type: 'suite'
+  ...
+# Subtest: request numbers
+    # Subtest: REQ-YYYY-NNNN with four digits
+    ok 1 - REQ-YYYY-NNNN with four digits
+      ---
+      duration_ms: 0.047775
+      type: 'test'
+      ...
+    1..1
+ok 103 - request numbers
+  ---
+  duration_ms: 0.075768
+  type: 'suite'
+  ...
+# Subtest: validateRequestInput (H-03)
+    # Subtest: a complete form is accepted and normalised
+    ok 1 - a complete form is accepted and normalised
+      ---
+      duration_ms: 0.356956
+      type: 'test'
+      ...
+    # Subtest: a local mobile number is normalised to +92
+    ok 2 - a local mobile number is normalised to +92
+      ---
+      duration_ms: 0.066462
+      type: 'test'
+      ...
+    # Subtest: every field is required
+    ok 3 - every field is required
+      ---
+      duration_ms: 0.063776
+      type: 'test'
+      ...
+    # Subtest: blood group and component must be from the lists
+    ok 4 - blood group and component must be from the lists
+      ---
+      duration_ms: 0.077856
+      type: 'test'
+      ...
+    # Subtest: all eight blood groups and four components are accepted
+    ok 5 - all eight blood groups and four components are accepted
+      ---
+      duration_ms: 0.262216
+      type: 'test'
+      ...
+    # Subtest: units: whole number from 1 to 100
+    ok 6 - units: whole number from 1 to 100
+      ---
+      duration_ms: 0.128976
+      type: 'test'
+      ...
+    # Subtest: urgency must be Critical, Urgent or Planned
+    ok 7 - urgency must be Critical, Urgent or Planned
+      ---
+      duration_ms: 0.081589
+      type: 'test'
+      ...
+    # Subtest: needed-by must be a real date and time later than now
+    ok 8 - needed-by must be a real date and time later than now
+      ---
+      duration_ms: 0.063874
+      type: 'test'
+      ...
+    # Subtest: contact person: 2 to 100 characters
+    ok 9 - contact person: 2 to 100 characters
+      ---
+      duration_ms: 0.054683
+      type: 'test'
+      ...
+    # Subtest: contact phone must be a Pakistani mobile number
+    ok 10 - contact phone must be a Pakistani mobile number
+      ---
+      duration_ms: 0.045342
+      type: 'test'
+      ...
+    # Subtest: collection bank must be a UUID when given
+    ok 11 - collection bank must be a UUID when given
+      ---
+      duration_ms: 0.131707
+      type: 'test'
+      ...
+    # Subtest: several mistakes are all reported at once
+    ok 12 - several mistakes are all reported at once
+      ---
+      duration_ms: 0.050329
+      type: 'test'
+      ...
+    # Subtest: a patient name field is never read
+    ok 13 - a patient name field is never read
+      ---
+      duration_ms: 0.060417
+      type: 'test'
+      ...
+    1..13
+ok 104 - validateRequestInput (H-03)
+  ---
+  duration_ms: 1.56614
+  type: 'suite'
+  ...
+# Subtest: delivery date (FR-REQ-10)
+    # Subtest: required
+    ok 1 - required
+      ---
+      duration_ms: 0.132125
+      type: 'test'
+      ...
+    # Subtest: today in Karachi is allowed
+    ok 2 - today in Karachi is allowed
+      ---
+      duration_ms: 0.045979
+      type: 'test'
+      ...
+    # Subtest: yesterday is refused
+    ok 3 - yesterday is refused
+      ---
+      duration_ms: 0.035527
+      type: 'test'
+      ...
+    # Subtest: later than the needed-by date is refused
+    ok 4 - later than the needed-by date is refused
+      ---
+      duration_ms: 0.030644
+      type: 'test'
+      ...
+    # Subtest: the same day as the needed-by date is allowed
+    ok 5 - the same day as the needed-by date is allowed
+      ---
+      duration_ms: 0.026905
+      type: 'test'
+      ...
+    # Subtest: a date that is not a calendar date is refused
+    ok 6 - a date that is not a calendar date is refused
+      ---
+      duration_ms: 3.897068
+      type: 'test'
+      ...
+    # Subtest: Karachi date, not UTC date, decides what 'today' is
+    ok 7 - Karachi date, not UTC date, decides what 'today' is
+      ---
+      duration_ms: 0.096699
+      type: 'test'
+      ...
+    # Subtest: without a needed-by date only the past check applies
+    ok 8 - without a needed-by date only the past check applies
+      ---
+      duration_ms: 0.034293
+      type: 'test'
+      ...
+    1..8
+ok 105 - delivery date (FR-REQ-10)
+  ---
+  duration_ms: 4.518833
+  type: 'suite'
+  ...
+# Subtest: statuses and transitions (A-14)
+    # Subtest: the five statuses
+    ok 1 - the five statuses
+      ---
+      duration_ms: 0.047396
+      type: 'test'
+      ...
+    # Subtest: active and final statuses are complementary
+    ok 2 - active and final statuses are complementary
+      ---
+      duration_ms: 0.07167
+      type: 'test'
+      ...
+    # Subtest: edit, cancel and bank visibility only while active
+    ok 3 - edit, cancel and bank visibility only while active
+      ---
+      duration_ms: 0.044464
+      type: 'test'
+      ...
+    # Subtest: a final status never changes
+    ok 4 - a final status never changes
+      ---
+      duration_ms: 0.047139
+      type: 'test'
+      ...
+    # Subtest: open moves to every other status but not to itself
+    ok 5 - open moves to every other status but not to itself
+      ---
+      duration_ms: 0.029845
+      type: 'test'
+      ...
+    # Subtest: partially fulfilled can receive more units or close
+    ok 6 - partially fulfilled can receive more units or close
+      ---
+      duration_ms: 0.022856
+      type: 'test'
+      ...
+    1..6
+ok 106 - statuses and transitions (A-14)
+  ---
+  duration_ms: 0.315493
+  type: 'suite'
+  ...
+# Subtest: validateEditInput (H-06)
+    # Subtest: an unchanged form is valid
+    ok 1 - an unchanged form is valid
+      ---
+      duration_ms: 0.181778
+      type: 'test'
+      ...
+    # Subtest: a quantity-only edit works even when the stored dates are now in the past
+    ok 2 - a quantity-only edit works even when the stored dates are now in the past
+      ---
+      duration_ms: 0.073484
+      type: 'test'
+      ...
+    # Subtest: an unchanged delivery date in the past is not re-checked against today
+    ok 3 - an unchanged delivery date in the past is not re-checked against today
+      ---
+      duration_ms: 0.043603
+      type: 'test'
+      ...
+    # Subtest: a new delivery date follows the creation rules
+    ok 4 - a new delivery date follows the creation rules
+      ---
+      duration_ms: 0.068746
+      type: 'test'
+      ...
+    # Subtest: moving needed-by earlier than the unchanged delivery date is refused
+    ok 5 - moving needed-by earlier than the unchanged delivery date is refused
+      ---
+      duration_ms: 0.04483
+      type: 'test'
+      ...
+    # Subtest: a new needed-by must be in the future
+    ok 6 - a new needed-by must be in the future
+      ---
+      duration_ms: 0.037993
+      type: 'test'
+      ...
+    # Subtest: quantity cannot drop to or below the units already received
+    ok 7 - quantity cannot drop to or below the units already received
+      ---
+      duration_ms: 0.114215
+      type: 'test'
+      ...
+    # Subtest: urgency, units and reason are validated
+    ok 8 - urgency, units and reason are validated
+      ---
+      duration_ms: 0.055236
+      type: 'test'
+      ...
+    # Subtest: an optional reason is trimmed and kept; blank becomes null
+    ok 9 - an optional reason is trimmed and kept; blank becomes null
+      ---
+      duration_ms: 0.046834
+      type: 'test'
+      ...
+    # Subtest: closed requests cannot be edited
+    ok 10 - closed requests cannot be edited
+      ---
+      duration_ms: 0.044277
+      type: 'test'
+      ...
+    # Subtest: changedFields lists only what changed
+    ok 11 - changedFields lists only what changed
+      ---
+      duration_ms: 0.101643
+      type: 'test'
+      ...
+    # Subtest: changedFields sees date changes
+    ok 12 - changedFields sees date changes
+      ---
+      duration_ms: 0.050803
+      type: 'test'
+      ...
+    1..12
+ok 107 - validateEditInput (H-06)
+  ---
+  duration_ms: 1.009704
+  type: 'suite'
+  ...
+# Subtest: validatePartialUnits (H-05)
+    # Subtest: accepts 1 up to units minus one
+    ok 1 - accepts 1 up to units minus one
+      ---
+      duration_ms: 0.117142
+      type: 'test'
+      ...
+    # Subtest: refuses zero, all units, more than requested and non-numbers
+    ok 2 - refuses zero, all units, more than requested and non-numbers
+      ---
+      duration_ms: 0.110862
+      type: 'test'
+      ...
+    # Subtest: required
+    ok 3 - required
+      ---
+      duration_ms: 0.060916
+      type: 'test'
+      ...
+    # Subtest: must exceed what was already received
+    ok 4 - must exceed what was already received
+      ---
+      duration_ms: 0.083883
+      type: 'test'
+      ...
+    # Subtest: closed requests are refused
+    ok 5 - closed requests are refused
+      ---
+      duration_ms: 0.062481
+      type: 'test'
+      ...
+    1..5
+ok 108 - validatePartialUnits (H-05)
+  ---
+  duration_ms: 0.505183
+  type: 'suite'
+  ...
+# Subtest: validateCancelReason
+    # Subtest: 3 to 300 characters, whitespace collapsed
+    ok 1 - 3 to 300 characters, whitespace collapsed
+      ---
+      duration_ms: 0.079833
+      type: 'test'
+      ...
+    # Subtest: required, too short, too long
+    ok 2 - required, too short, too long
+      ---
+      duration_ms: 0.045661
+      type: 'test'
+      ...
+    1..2
+ok 109 - validateCancelReason
+  ---
+  duration_ms: 0.161126
+  type: 'suite'
+  ...
+# Subtest: expiry (FR-REQ-04)
+    # Subtest: active requests past needed-by are due
+    ok 1 - active requests past needed-by are due
+      ---
+      duration_ms: 0.056326
+      type: 'test'
+      ...
+    # Subtest: exactly at needed-by is due
+    ok 2 - exactly at needed-by is due
+      ---
+      duration_ms: 0.019174
+      type: 'test'
+      ...
+    # Subtest: future needed-by is not due
+    ok 3 - future needed-by is not due
+      ---
+      duration_ms: 0.025194
+      type: 'test'
+      ...
+    # Subtest: closed requests are never due
+    ok 4 - closed requests are never due
+      ---
+      duration_ms: 0.033725
+      type: 'test'
+      ...
+    # Subtest: accepts an ISO string
+    ok 5 - accepts an ISO string
+      ---
+      duration_ms: 0.019263
+      type: 'test'
+      ...
+    1..5
+ok 110 - expiry (FR-REQ-04)
+  ---
+  duration_ms: 0.19138
+  type: 'suite'
+  ...
+# Subtest: filters and lists (FR-REQ-09)
+    # Subtest: normalizeFilter falls back to all
+    ok 1 - normalizeFilter falls back to all
+      ---
+      duration_ms: 0.062401
+      type: 'test'
+      ...
+    # Subtest: all shows both sections; active ordered by urgency then needed-by
+    ok 2 - all shows both sections; active ordered by urgency then needed-by
+      ---
+      duration_ms: 0.149737
+      type: 'test'
+      ...
+    # Subtest: history is newest first
+    ok 3 - history is newest first
+      ---
+      duration_ms: 0.106622
+      type: 'test'
+      ...
+    # Subtest: a status pill filters to that status only
+    ok 4 - a status pill filters to that status only
+      ---
+      duration_ms: 0.090187
+      type: 'test'
+      ...
+    # Subtest: an empty list is fine
+    ok 5 - an empty list is fine
+      ---
+      duration_ms: 0.043288
+      type: 'test'
+      ...
+    # Subtest: does not change the input array
+    ok 6 - does not change the input array
+      ---
+      duration_ms: 0.092211
+      type: 'test'
+      ...
+    1..6
+ok 111 - filters and lists (FR-REQ-09)
+  ---
+  duration_ms: 0.602012
+  type: 'suite'
+  ...
+# Subtest: donor privacy and offers (H-05, FR-DON-13)
+    # Subtest: contact only for willing donors
+    ok 1 - contact only for willing donors
+      ---
+      duration_ms: 0.091521
+      type: 'test'
+      ...
+    # Subtest: totalOffered sums units and ignores bad values
+    ok 2 - totalOffered sums units and ignores bad values
+      ---
+      duration_ms: 0.057303
+      type: 'test'
+      ...
+    # Subtest: isUuid
+    ok 3 - isUuid
+      ---
+      duration_ms: 0.03124
+      type: 'test'
+      ...
+    1..3
+ok 112 - donor privacy and offers (H-05, FR-DON-13)
+  ---
+  duration_ms: 0.217633
+  type: 'suite'
+  ...
+# Subtest: 5.1 validateSearchInput (FR-INV-07)
+    # Subtest: accepts every group x component combination
+    ok 1 - accepts every group x component combination
+      ---
+      duration_ms: 0.142855
+      type: 'test'
+      ...
+    # Subtest: both fields missing -> two required errors
+    ok 2 - both fields missing -> two required errors
+      ---
+      duration_ms: 0.048609
+      type: 'test'
+      ...
+    # Subtest: blank / whitespace counts as missing
+    ok 3 - blank / whitespace counts as missing
+      ---
+      duration_ms: 0.02558
+      type: 'test'
+      ...
+    # Subtest: only group missing
+    ok 4 - only group missing
+      ---
+      duration_ms: 0.029596
+      type: 'test'
+      ...
+    # Subtest: unknown values are invalid, not required
+    ok 5 - unknown values are invalid, not required
+      ---
+      duration_ms: 0.030958
+      type: 'test'
+      ...
+    # Subtest: SQL-looking input is rejected as invalid
+    ok 6 - SQL-looking input is rejected as invalid
+      ---
+      duration_ms: 2.033909
+      type: 'test'
+      ...
+    # Subtest: repeated query params use the first value
+    ok 7 - repeated query params use the first value
+      ---
+      duration_ms: 0.161325
+      type: 'test'
+      ...
+    # Subtest: hasSearchInput distinguishes first visit from submitted form
+    ok 8 - hasSearchInput distinguishes first visit from submitted form
+      ---
+      duration_ms: 0.063406
+      type: 'test'
+      ...
+    1..8
+ok 113 - 5.1 validateSearchInput (FR-INV-07)
+  ---
+  duration_ms: 2.640483
+  type: 'suite'
+  ...
+# Subtest: 5.2 grouping, quantity, expiry, ordering (FR-INV-07)
+    # Subtest: sums batches of one bank and keeps earliest expiry
+    ok 1 - sums batches of one bank and keeps earliest expiry
+      ---
+      duration_ms: 0.343865
+      type: 'test'
+      ...
+    # Subtest: sorted by quantity desc
+    ok 2 - sorted by quantity desc
+      ---
+      duration_ms: 0.106754
+      type: 'test'
+      ...
+    # Subtest: ties: sooner expiry first, then name
+    ok 3 - ties: sooner expiry first, then name
+      ---
+      duration_ms: 0.114585
+      type: 'test'
+      ...
+    # Subtest: result carries name, verified status, area, phone, email, last updated
+    ok 4 - result carries name, verified status, area, phone, email, last updated
+      ---
+      duration_ms: 0.062285
+      type: 'test'
+      ...
+    # Subtest: area falls back to address when blank
+    ok 5 - area falls back to address when blank
+      ---
+      duration_ms: 0.05469
+      type: 'test'
+      ...
+    # Subtest: null last-updated stays null (page shows 'not recorded')
+    ok 6 - null last-updated stays null (page shows 'not recorded')
+      ---
+      duration_ms: 0.035507
+      type: 'test'
+      ...
+    # Subtest: empty input -> empty list
+    ok 7 - empty input -> empty list
+      ---
+      duration_ms: 0.075613
+      type: 'test'
+      ...
+    1..7
+ok 114 - 5.2 grouping, quantity, expiry, ordering (FR-INV-07)
+  ---
+  duration_ms: 0.872816
+  type: 'suite'
+  ...
+# Subtest: 5.3 exclusions (FR-INV-08)
+    # Subtest: expired stock excluded
+    ok 1 - expired stock excluded
+      ---
+      duration_ms: 0.086684
+      type: 'test'
+      ...
+    # Subtest: expiring exactly now is excluded
+    ok 2 - expiring exactly now is excluded
+      ---
+      duration_ms: 0.03068
+      type: 'test'
+      ...
+    # Subtest: awaiting-testing excluded
+    ok 3 - awaiting-testing excluded
+      ---
+      duration_ms: 0.02577
+      type: 'test'
+      ...
+    # Subtest: rejected excluded
+    ok 4 - rejected excluded
+      ---
+      duration_ms: 0.023924
+      type: 'test'
+      ...
+    # Subtest: fully reserved excluded
+    ok 5 - fully reserved excluded
+      ---
+      duration_ms: 0.041988
+      type: 'test'
+      ...
+    # Subtest: partly reserved shows only the free units
+    ok 6 - partly reserved shows only the free units
+      ---
+      duration_ms: 0.049178
+      type: 'test'
+      ...
+    # Subtest: over-reserved never goes negative / appears
+    ok 7 - over-reserved never goes negative / appears
+      ---
+      duration_ms: 0.042131
+      type: 'test'
+      ...
+    # Subtest: zero units excluded
+    ok 8 - zero units excluded
+      ---
+      duration_ms: 0.029546
+      type: 'test'
+      ...
+    # Subtest: bank pending excluded
+    ok 9 - bank pending excluded
+      ---
+      duration_ms: 0.026185
+      type: 'test'
+      ...
+    # Subtest: bank rejected excluded
+    ok 10 - bank rejected excluded
+      ---
+      duration_ms: 0.017196
+      type: 'test'
+      ...
+    # Subtest: bank suspended excluded
+    ok 11 - bank suspended excluded
+      ---
+      duration_ms: 0.01641
+      type: 'test'
+      ...
+    # Subtest: bad batches are skipped, good batches of the same bank still count
+    ok 12 - bad batches are skipped, good batches of the same bank still count
+      ---
+      duration_ms: 0.045271
+      type: 'test'
+      ...
+    # Subtest: unparseable expiry skipped
+    ok 13 - unparseable expiry skipped
+      ---
+      duration_ms: 0.024358
+      type: 'test'
+      ...
+    1..13
+ok 115 - 5.3 exclusions (FR-INV-08)
+  ---
+  duration_ms: 0.557765
+  type: 'suite'
+  ...
+# Subtest: helpers
+    # Subtest: telHref strips spaces and punctuation
+    ok 1 - telHref strips spaces and punctuation
+      ---
+      duration_ms: 0.054961
+      type: 'test'
+      ...
+    # Subtest: 5.5 createRequestHref carries the search
+    ok 2 - 5.5 createRequestHref carries the search
+      ---
+      duration_ms: 0.068497
+      type: 'test'
+      ...
+    1..2
+ok 116 - helpers
+  ---
+  duration_ms: 0.150281
+  type: 'suite'
+  ...
+1..116
+# tests 474
+# suites 91
+# pass 474
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 961.478009

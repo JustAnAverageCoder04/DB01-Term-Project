@@ -1,0 +1,9 @@
+﻿PASS  B-07 page loads for a verified bank  :: 200
+PASS  records a donation for the registered donor  :: {"ok":true,"donorName":"Ali Raza"}
+PASS  refuses the same donation twice  :: {"ok":false,"errors":[{"field":"donatedOn","message":"bank.record.error.alreadyRecorded"}]}
+PASS  refuses an invalid donor phone  :: {"ok":false,"errors":[{"field":"donorPhone","message":"bank.record.error.phone"}]}
+PASS  refuses a future donation date  :: {"ok":false,"errors":[{"field":"donatedOn","message":"bank.record.error.dateFuture"}]}
+PASS  refuses a hospital recording a blood-bank donation  :: 403
+PASS  the donation appears in the donor's history  :: 200
+
+7/7 checks passed

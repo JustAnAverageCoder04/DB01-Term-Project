@@ -1,0 +1,523 @@
+{
+  "name": "Wasl — Sprint 2",
+  "desc": "Sprint 2 backlog by module. One card per module sub-item plus tests and documentation per member. All 71 cards are Done. Source document: docs/SPRINT-2-BACKLOG.md",
+  "lists": [
+    {
+      "id": "list-todo",
+      "name": "To Do",
+      "closed": false,
+      "pos": 1
+    },
+    {
+      "id": "list-progress",
+      "name": "In Progress",
+      "closed": false,
+      "pos": 2
+    },
+    {
+      "id": "list-done",
+      "name": "Done",
+      "closed": false,
+      "pos": 3
+    }
+  ],
+  "cards": [
+    {
+      "id": "card-1",
+      "name": "[Member 1] Module 14 — 14.1 Notification centre request categories and links",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 1024
+    },
+    {
+      "id": "card-2",
+      "name": "[Member 1] Module 14 — 14.2 Request notification content (English and Urdu)",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 2048
+    },
+    {
+      "id": "card-3",
+      "name": "[Member 1] Module 14 — 14.3 Channel selection by urgency",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 3072
+    },
+    {
+      "id": "card-4",
+      "name": "[Member 1] Module 14 — 14.4 Delivery status, retry and dedupe",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 4096
+    },
+    {
+      "id": "card-5",
+      "name": "[Member 1] Module 14 — 14.5 Lifecycle notifications",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 5120
+    },
+    {
+      "id": "card-6",
+      "name": "[Member 1] Module 14 — 14.6 Response and offer notifications to the hospital",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 6144
+    },
+    {
+      "id": "card-7",
+      "name": "[Member 1] Module 17 — 17.1 SRS update",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 7168
+    },
+    {
+      "id": "card-8",
+      "name": "[Member 1] Module 17 — 17.2 Wireframe update",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 8192
+    },
+    {
+      "id": "card-9",
+      "name": "[Member 1] Module 17 — 17.3 Delivery-date data model and validation",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 9216
+    },
+    {
+      "id": "card-10",
+      "name": "[Member 1] Module 17 — 17.4 Request form and detail display",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 10240
+    },
+    {
+      "id": "card-11",
+      "name": "[Member 1] Module 17 — 17.5 Delivery date in request notifications",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 11264
+    },
+    {
+      "id": "card-12",
+      "name": "[Member 1] Module 17 — 17.6 Delivery-date tests, scripts and results",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 12288
+    },
+    {
+      "id": "card-13",
+      "name": "[Member 1] Tests and results for Modules 14 and 17",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 13312
+    },
+    {
+      "id": "card-14",
+      "name": "[Member 1] Documentation update for Modules 14 and 17",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 14336
+    },
+    {
+      "id": "card-15",
+      "name": "[Member 2] Module 15 — 15.1 Aggregate inventory across verified banks",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 15360
+    },
+    {
+      "id": "card-16",
+      "name": "[Member 2] Module 15 — 15.2 A-01 dashboard page",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 16384
+    },
+    {
+      "id": "card-17",
+      "name": "[Member 2] Module 15 — 15.3 Bank drill-down",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 17408
+    },
+    {
+      "id": "card-18",
+      "name": "[Member 2] Module 15 — 15.4 Expiring and low-stock indicators",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 18432
+    },
+    {
+      "id": "card-19",
+      "name": "[Member 2] Module 15 — 15.5 Dashboard demo data and integration checks",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 19456
+    },
+    {
+      "id": "card-20",
+      "name": "[Member 2] Module 16 — 16.1 Request report (A-07)",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 20480
+    },
+    {
+      "id": "card-21",
+      "name": "[Member 2] Module 16 — 16.2 Donation activity report (A-07)",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 21504
+    },
+    {
+      "id": "card-22",
+      "name": "[Member 2] Module 16 — 16.3 Flags and content hiding (A-05)",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 22528
+    },
+    {
+      "id": "card-23",
+      "name": "[Member 2] Module 16 — 16.4 Audit log viewer (A-06)",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 23552
+    },
+    {
+      "id": "card-24",
+      "name": "[Member 2] Module 16 — 16.5 Administrator settings (A-08)",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 24576
+    },
+    {
+      "id": "card-25",
+      "name": "[Member 2] Module 16 — 16.6 Oversight queue (FR-ADM-09)",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 25600
+    },
+    {
+      "id": "card-26",
+      "name": "[Member 2] Module 16 — 16.7 Admin demo data and walkthrough",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 26624
+    },
+    {
+      "id": "card-27",
+      "name": "[Member 2] Tests and results for Modules 15 and 16",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 27648
+    },
+    {
+      "id": "card-28",
+      "name": "[Member 2] Documentation update for Modules 15 and 16",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 28672
+    },
+    {
+      "id": "card-29",
+      "name": "[Member 3] Module 11 — 11.1 Open requests visible to blood banks (B-06)",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 29696
+    },
+    {
+      "id": "card-30",
+      "name": "[Member 3] Module 11 — 11.2 Matching-stock bank selection",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 30720
+    },
+    {
+      "id": "card-31",
+      "name": "[Member 3] Module 11 — 11.3 New-request notifications to blood banks",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 31744
+    },
+    {
+      "id": "card-32",
+      "name": "[Member 3] Module 11 — 11.4 Request change and closure notifications",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 32768
+    },
+    {
+      "id": "card-33",
+      "name": "[Member 3] Module 11 — 11.5 Bank request list details",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 33792
+    },
+    {
+      "id": "card-34",
+      "name": "[Member 3] Module 11 — 11.6 Broadcast demo data and integration checks",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 34816
+    },
+    {
+      "id": "card-35",
+      "name": "[Member 3] Module 12 — 12.1 Offer units from B-06",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 35840
+    },
+    {
+      "id": "card-36",
+      "name": "[Member 3] Module 12 — 12.2 Offer validation and rules",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 36864
+    },
+    {
+      "id": "card-37",
+      "name": "[Member 3] Module 12 — 12.3 Optional reservation and hold",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 37888
+    },
+    {
+      "id": "card-38",
+      "name": "[Member 3] Module 12 — 12.4 Reservation release and expiry",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 38912
+    },
+    {
+      "id": "card-39",
+      "name": "[Member 3] Module 12 — 12.5 Hospital offer visibility (H-05)",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 39936
+    },
+    {
+      "id": "card-40",
+      "name": "[Member 3] Module 12 — 12.6 Offer notifications and demo data",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 40960
+    },
+    {
+      "id": "card-41",
+      "name": "[Member 3] Tests and results for Modules 11 and 12",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 41984
+    },
+    {
+      "id": "card-42",
+      "name": "[Member 3] Documentation update for Modules 11 and 12",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 43008
+    },
+    {
+      "id": "card-43",
+      "name": "[Member 4] Module 13 — 13.1 Karachi area distance matching",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 44032
+    },
+    {
+      "id": "card-44",
+      "name": "[Member 4] Module 13 — 13.2 Blood-group compatibility",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 45056
+    },
+    {
+      "id": "card-45",
+      "name": "[Member 4] Module 13 — 13.3 Matching eligibility",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 46080
+    },
+    {
+      "id": "card-46",
+      "name": "[Member 4] Module 13 — 13.4 Ranking and scoring",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 47104
+    },
+    {
+      "id": "card-47",
+      "name": "[Member 4] Module 13 — 13.5 Matching execution and storage",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 48128
+    },
+    {
+      "id": "card-48",
+      "name": "[Member 4] Module 13 — 13.6 Donor home page (D-01)",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 49152
+    },
+    {
+      "id": "card-49",
+      "name": "[Member 4] Module 13 — 13.7 Donor response (D-02)",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 50176
+    },
+    {
+      "id": "card-50",
+      "name": "[Member 4] Module 13 — 13.8 Withdraw response",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 51200
+    },
+    {
+      "id": "card-51",
+      "name": "[Member 4] Module 13 — 13.9 Response privacy and contact reveal",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 52224
+    },
+    {
+      "id": "card-52",
+      "name": "[Member 4] Module 13 — 13.10 Donor availability toggle",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 53248
+    },
+    {
+      "id": "card-53",
+      "name": "[Member 4] Module 13 — 13.11 Escalation of unmatched requests",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 54272
+    },
+    {
+      "id": "card-54",
+      "name": "[Member 4] Module 13 — 13.12 Donor matching demo data",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 55296
+    },
+    {
+      "id": "card-55",
+      "name": "[Member 4] Tests and results for Module 13",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 56320
+    },
+    {
+      "id": "card-56",
+      "name": "[Member 4] Documentation update for Module 13",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 57344
+    },
+    {
+      "id": "card-57",
+      "name": "[Member 5] Module 10 — 10.1 Request creation form (H-03)",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 58368
+    },
+    {
+      "id": "card-58",
+      "name": "[Member 5] Module 10 — 10.2 Request submission and validation",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 59392
+    },
+    {
+      "id": "card-59",
+      "name": "[Member 5] Module 10 — 10.3 Request confirmation and matching banks (H-04)",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 60416
+    },
+    {
+      "id": "card-60",
+      "name": "[Member 5] Module 10 — 10.4 Request statuses and transitions",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 61440
+    },
+    {
+      "id": "card-61",
+      "name": "[Member 5] Module 10 — 10.5 Request detail page (H-05)",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 62464
+    },
+    {
+      "id": "card-62",
+      "name": "[Member 5] Module 10 — 10.6 Request editing (H-06)",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 63488
+    },
+    {
+      "id": "card-63",
+      "name": "[Member 5] Module 10 — 10.7 Request cancellation",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 64512
+    },
+    {
+      "id": "card-64",
+      "name": "[Member 5] Module 10 — 10.8 My requests list and filters (H-07)",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 65536
+    },
+    {
+      "id": "card-65",
+      "name": "[Member 5] Module 10 — 10.9 Request expiry handling",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 66560
+    },
+    {
+      "id": "card-66",
+      "name": "[Member 5] Module 10 — 10.10 Request visibility and restrictions",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 67584
+    },
+    {
+      "id": "card-67",
+      "name": "[Member 5] Module 10 — 10.11 Offers and donor responses on H-05",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 68608
+    },
+    {
+      "id": "card-68",
+      "name": "[Member 5] Module 10 — 10.12 Request demo data and end-to-end walkthrough",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 69632
+    },
+    {
+      "id": "card-69",
+      "name": "[Member 5] Tests and results for Module 10",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 70656
+    },
+    {
+      "id": "card-70",
+      "name": "[Member 5] Documentation update for Module 10",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 71680
+    },
+    {
+      "id": "card-71",
+      "name": "[All members] User Manual for end users covering the Sprint 2 features (write after all Sprint 2 work is complete)",
+      "closed": false,
+      "idList": "list-done",
+      "pos": 72704
+    }
+  ]
+}

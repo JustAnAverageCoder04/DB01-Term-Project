@@ -1,0 +1,134 @@
+Wasl hospital request verification against http://127.0.0.1:3000
+PASS  hospital can log in  :: 200
+PASS  blood bank can log in  :: 200
+PASS  donor can log in  :: 200
+PASS  organizer can log in  :: 200
+PASS  pending organization can log in  :: 200
+PASS  administrator can log in  :: 200
+PASS  anon: list -> 401
+PASS  anon: create -> 401
+PASS  blood bank: list -> 403
+PASS  blood bank: create -> 403
+PASS  donor: list -> 403
+PASS  donor: create -> 403
+PASS  organizer: list -> 403
+PASS  organizer: create -> 403
+PASS  unverified organization refused  :: 403
+PASS  cross-origin create refused (CSRF)  :: 403
+PASS  anon: /hospital/requests redirects
+PASS  anon: /hospital/requests/new redirects
+PASS  donor cannot see H-07
+PASS  H-03 page loads  :: 200
+PASS  H-03 has every wireframe field
+PASS  H-03 has Critical, Urgent, Planned
+PASS  H-03 says no patient names are collected
+PASS  H-03 has Submit and Cancel
+PASS  H-03 is not the placeholder any more
+PASS  H-03 prefills from the H-02 link
+PASS  empty form -> 400 with every field  :: bloodGroup:required,component:required,contactPerson:required,contactPhone:required,deliveryDate:required,neededBy:required,units:required,urgency:required
+PASS  H-03 blood group invalid -> 400 bloodGroup:invalid  :: bloodGroup:invalid
+PASS  H-03 component invalid -> 400 component:invalid  :: component:invalid
+PASS  H-03 units 0 -> 400 units:invalid  :: units:invalid
+PASS  H-03 units 101 -> 400 units:invalid  :: units:invalid
+PASS  H-03 units 2.5 -> 400 units:invalid  :: units:invalid
+PASS  H-03 units text -> 400 units:invalid  :: units:invalid
+PASS  H-03 urgency invalid -> 400 urgency:invalid  :: urgency:invalid
+PASS  H-03 needed-by in the past -> 400 neededBy:past  :: neededBy:past
+PASS  H-03 needed-by not a date -> 400 neededBy:invalid  :: neededBy:invalid
+PASS  H-03 delivery date yesterday -> 400 deliveryDate:past  :: deliveryDate:past
+PASS  H-03 delivery date after needed-by -> 400 deliveryDate:afterNeededBy  :: deliveryDate:afterNeededBy
+PASS  H-03 delivery date not a date -> 400 deliveryDate:invalid  :: deliveryDate:invalid
+PASS  H-03 delivery date missing -> 400 deliveryDate:required  :: deliveryDate:required
+PASS  H-03 contact person too short -> 400 contactPerson:tooShort  :: contactPerson:tooShort
+PASS  H-03 contact phone invalid -> 400 contactPhone:invalid  :: contactPhone:invalid
+PASS  H-03 collection bank not a uuid -> 400 collectionBankId:invalid  :: collectionBankId:invalid
+PASS  delivery date equal to needed-by is allowed (201)  :: {"ok":true,"id":"1161cb4d-0b71-4866-a94c-9663df7a1adf","requestNumber":"REQ-2026-0007","redirect":"/hospital/requests/1161cb4d-0b71-4866-a94c-9663df7a1adf/match"}
+PASS  H-03 valid submit -> 201  :: {"ok":true,"id":"5ac75af0-a527-4a01-ab08-2f34d86fbd5a","requestNumber":"REQ-2026-0008","redirect":"/hospital/requests/5ac75af0-a527-4a01-ab08-2f34d86fbd5a/match"}
+PASS  request number is REQ-YYYY-NNNN  :: REQ-2026-0008
+PASS  redirects to H-04  :: /hospital/requests/5ac75af0-a527-4a01-ab08-2f34d86fbd5a/match
+PASS  request numbers increase by one  :: REQ-2026-0008 -> REQ-2026-0009
+PASS  H-04 loads and shows the request number  :: 200
+PASS  H-04 shows the delivery date
+PASS  H-04 is not the placeholder
+PASS  H-05 loads with the request number and urgency
+PASS  H-05 has the status actions
+PASS  H-05 has the Report button
+PASS  H-05 shows a status history
+PASS  H-05 is not the placeholder
+PASS  API detail returns the request
+PASS  API detail returns history, offers, donors lists
+PASS  H-07 lists the new request
+PASS  H-07 has Active and History sections
+PASS  H-07 is not the placeholder
+PASS  H-07 filter open -> 200  :: 200
+PASS  H-07 filter partially_fulfilled -> 200  :: 200
+PASS  H-07 filter fulfilled -> 200  :: 200
+PASS  H-07 filter cancelled -> 200  :: 200
+PASS  H-07 filter expired -> 200  :: 200
+PASS  H-07 filter all -> 200  :: 200
+PASS  H-07 unknown filter falls back to all
+PASS  H-01 lists the real request
+PASS  H-06 loads with units, urgency, needed-by and delivery date
+PASS  H-06 has Save changes and the cancel block
+PASS  H-06 units 0 -> 400  :: units:invalid
+PASS  H-06 delivery date in the past -> 400  :: deliveryDate:past
+PASS  H-06 delivery date after needed-by -> 400  :: deliveryDate:afterNeededBy
+PASS  H-06 valid edit -> 200  :: {"ok":true,"changed":2,"request":{"id":"5ac75af0-a527-4a01-ab08-2f34d86fbd5a","requestNumber":"REQ-2026-0008","hospitalOrganizationId":"b071fbea-cc21-4362-ac9f-3082da99050a","hospitalName":"Aga Khan University Hospital","hospitalArea":"Guls
+PASS  H-06 saved the new units and urgency
+PASS  H-06 added an 'edited' history entry
+PASS  H-06 quantity-only edit with unchanged dates -> 200  :: {"ok":true,"changed":1,"request":{"id":"5ac75af0-a527-4a01-ab08-2f34d86fbd5a","requestNumber":"REQ-2026-0008","hospitalOrganizationId":"b071fbea-cc21-4362-ac9f-3082da99050a","hospitalName":"Aga Khan University Hospital","hospitalArea":"Guls
+PASS  status: unknown action -> 400
+PASS  status: partial without units -> 400
+PASS  status: partial 0 -> 400
+PASS  status: partial all units -> 400 (that is Fulfilled)
+PASS  status: partial 2 of 6 -> 200 partially_fulfilled  :: {"ok":true,"status":"partially_fulfilled","request":{"id":"5ac75af0-a527-4a01-ab08-2f34d86fbd5a","requestNumber":"REQ-2026-0008","hospitalOrganizationId":"b071fbea-cc21-4362-ac9f-3082da99050a","hospitalName":"Aga Khan University Hospital","
+PASS  status: partial not above what was received -> 400
+PASS  status: partial 4 of 6 -> 200
+PASS  H-06 units cannot drop to what was received -> 400  :: units:belowReceived
+PASS  status: fulfilled -> 200  :: {"ok":true,"status":"fulfilled","request":{"id":"5ac75af0-a527-4a01-ab08-2f34d86fbd5a","requestNumber":"REQ-2026-0008","hospitalOrganizationId":"b071fbea-cc21-4362-ac9f-3082da99050a","hospitalName":"Aga Khan University Hospital","hospitalAr
+PASS  fulfilled request has all units received
+PASS  history has the status changes
+PASS  closed: edit -> 409
+PASS  closed: partial -> 409
+PASS  closed: fulfilled again -> 409
+PASS  closed: cancel -> 409
+PASS  H-05 of a fulfilled request has no status actions
+PASS  cancel without a reason -> 400
+PASS  cancel with a 2-character reason -> 400
+PASS  cancel with a reason -> 200 cancelled  :: {"ok":true,"status":"cancelled","request":{"id":"e5cfd21f-7640-4a9a-a1d8-daed0d366802","requestNumber":"REQ-2026-0009","hospitalOrganizationId":"b071fbea-cc21-4362-ac9f-3082da99050a","hospitalName":"Aga Khan University Hospital","hospitalAr
+PASS  cancelled request keeps its reason
+PASS  cancelled request is in the History section of H-07
+PASS  outcome: bad donor id -> 400
+PASS  outcome: bad outcome -> 400
+PASS  unknown request id -> 404
+PASS  malformed request id -> 404
+PASS  page: unknown request id is not found
+PASS  bank cannot read a hospital request
+PASS  A-07 request tab loads  :: 200
+PASS  A-07 counts real requests
+PASS  flag a request -> 200  :: {"ok":true,"id":"86e66d5d-e87f-47b3-b196-45dd88d63a91"}
+PASS  flag the same request again -> 409  :: 409
+PASS  flag an unknown request -> 404  :: 404
+PASS  A-05 queue shows the flagged request
+PASS  dismiss the flag -> 200  :: {"ok":true,"action":"dismiss"}
+PASS  dismissed flag leaves the request open
+PASS  a second flag after dismissal -> 200  :: 200
+PASS  hide without a reason -> 400
+PASS  hide the flagged request -> 200  :: {"ok":true,"action":"hide"}
+PASS  hiding cancels the request with the admin reason  :: {"id":"44b17627-8a29-42a4-b514-622ea44d65bd","requestNumber":"REQ-2026-0010","hospitalOrganizationId":"b071fbea-cc21-4362-ac9f-3082da99050a","hospitalName":"Aga Khan University Hospital","hospitalArea":"Gulshan-e-Iqbal","hospitalVerified":t
+PASS  hiding is written to the request history
+PASS  the hospital is notified that the request was hidden
+PASS  flag on a closed request -> 409 or 404
+PASS  demo data has a open request
+PASS  demo data has a partially_fulfilled request
+PASS  demo data has a fulfilled request
+PASS  demo data has a cancelled request
+PASS  demo data has a expired request
+PASS  demo request REQ-YYYY-0001 exists (the wireframe request)
+PASS  expired demo request is in History
+PASS  Urdu: /hospital/requests renders Urdu text  :: 200
+PASS  Urdu: /hospital/requests/new renders Urdu text  :: 200
+PASS  Urdu: /hospital/requests/:id renders Urdu text  :: 200
+PASS  Urdu: /hospital/requests/:id/match renders Urdu text  :: 200
+
+131/131 checks passed
