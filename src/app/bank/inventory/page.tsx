@@ -1,118 +1,126 @@
-import { formatDate } from "@/lib/format";
-import { Badge, Card, EmptyState, LinkButton, PageHeader } from "@/components/ui";
-import { requireVerifiedOrganization } from "@/lib/auth/guards";
-import { createTranslator } from "@/lib/i18n";
-import { getLocale } from "@/lib/i18n/server";
-import { listBatches } from "@/lib/inventory/data";
-import {
-  COMPONENT_LABEL_KEY,
-  TESTING_STATUS_LABEL_KEY,
-  TESTING_STATUS_TONE,
-} from "@/lib/inventory/labels";
+import Link from "next/link";
+import { listFacilities, listProducts, listUnits } from "@/lib/queries/bank";
+import { Card, PageHeader, StatusBadge } from "@/components/ui";
+import { fmtDateTime } from "@/lib/format";
 
-/**
- * B-02 - Inventory list (FR-INV-02, FR-INV-04, FR-INV-08).
- *
- * Wireframe: the Group / Component / Units / Status / Expiry table with
- * "+ Add Batch". Module 4.2 also requires the reserved quantity, so the table
- * shows Available and Reserved next to each other - the one deliberate
- * addition to the drawing. Mobile keeps the same information as cards at 360 px.
- */
-export default async function BloodBankInventoryPage() {
-  const session = await requireVerifiedOrganization("/bank/inventory");
-  const locale = await getLocale();
-  const t = createTranslator(locale);
-  const batches = await listBatches(session.user.organization.id);
+const STATUSES = [
+  "Ready_for_Issue",
+  "Needs_Testing",
+  "Needs_Retesting",
+  "Quarantined",
+  "Issued",
+  "Discarded",
+  "Expired",
+];
+
+export default async function InventoryPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ facility?: string; group?: string; product?: string; status?: string }>;
+}) {
+  const params = await searchParams;
+  const filter = {
+    facilityId: params.facility ? Number(params.facility) : null,
+    aboRh: params.group || null,
+    productCode: params.product || null,
+    status: params.status || null,
+  };
+
+  const [units, facilities, products] = await Promise.all([
+    listUnits(filter),
+    listFacilities(),
+    listProducts(),
+  ]);
 
   return (
-    <div>
-      <PageHeader title={t("inventory.title")} subtitle={t("inventory.subtitle")} />
+    <>
+      <PageHeader
+        title="Inventory"
+        subtitle="Every unit with its effective status. 'Issuable' means Ready_for_Issue, inside the 72-hour window and not expired (BR6, BR11, BR16)."
+        actions={<Link href="/bank" className="btn btn-secondary">Dashboard</Link>}
+      />
 
-      {batches.length === 0 ? (
-        <EmptyState
-          title={t("inventory.empty.title")}
-          description={t("inventory.empty.description")}
-        />
-      ) : (
-        <Card className="overflow-hidden">
-          {/* Desktop table */}
-          <div className="hidden overflow-x-auto sm:block">
-            <table className="table-base">
-              <thead>
-                <tr>
-                  <th>{t("inventory.col.group")}</th>
-                  <th>{t("inventory.col.batch")}</th>
-                  <th>{t("inventory.col.component")}</th>
-                  <th>{t("inventory.col.available")}</th>
-                  <th>{t("inventory.col.reserved")}</th>
-                  <th>{t("inventory.col.status")}</th>
-                  <th>{t("inventory.col.expiry")}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {batches.map((batch) => (
-                  <tr key={batch.id}>
-                    <td className="font-semibold">
-                      <a
-                        href={`/bank/inventory/${batch.id}`}
-                        className="text-wasl-700 underline-offset-2 hover:underline"
-                      >
-                        {t(`blood.${batch.bloodGroup}`)}
-                      </a>
-                    </td>
-                    <td className="font-mono text-xs text-ink-500">
-                      #{batch.id.slice(0, 8).toUpperCase()}
-                    </td>
-                    <td>{t(COMPONENT_LABEL_KEY[batch.component])}</td>
-                    <td className="font-semibold">{batch.availableUnits}</td>
-                    <td className="text-ink-600">{batch.reservedUnits}</td>
-                    <td>
-                      <Badge tone={TESTING_STATUS_TONE[batch.status]}>
-                        {t(TESTING_STATUS_LABEL_KEY[batch.status])}
-                      </Badge>
-                    </td>
-                    <td className="whitespace-nowrap">{formatDate(batch.expiresAt, locale)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          {/* Mobile cards - same information, readable at 360 px */}
-          <ul className="divide-y divide-ink-100 sm:hidden">
-            {batches.map((batch) => (
-              <li key={batch.id} className="space-y-1 px-4 py-3 text-sm">
-                <div className="flex items-center justify-between gap-2">
-                  <a
-                    href={`/bank/inventory/${batch.id}`}
-                    className="font-semibold text-ink-900 underline-offset-2 hover:underline"
-                  >
-                    {t(`blood.${batch.bloodGroup}`)} · {t(COMPONENT_LABEL_KEY[batch.component])}
-                  </a>
-                  <Badge tone={TESTING_STATUS_TONE[batch.status]}>
-                    {t(TESTING_STATUS_LABEL_KEY[batch.status])}
-                  </Badge>
-                </div>
-                <p className="text-ink-600">
-                  {t("inventory.col.available")}: {batch.availableUnits} ·{" "}
-                  {t("inventory.col.reserved")}: {batch.reservedUnits} ·{" "}
-                  {t("inventory.col.expiry")}: {formatDate(batch.expiresAt, locale)} ·{" "}
-                  <span className="font-mono text-xs">
-                    #{batch.id.slice(0, 8).toUpperCase()}
-                  </span>
-                </p>
-              </li>
+      <Card className="mb-4">
+        <form className="grid gap-3 p-4 sm:grid-cols-5" action="/bank/inventory">
+          <select name="facility" defaultValue={params.facility ?? ""} className="input">
+            <option value="">All facilities</option>
+            {facilities.map((facility) => (
+              <option key={facility.facility_id} value={facility.facility_id}>
+                {facility.facility_name}
+              </option>
             ))}
-          </ul>
-        </Card>
-      )}
+          </select>
+          <select name="group" defaultValue={params.group ?? ""} className="input">
+            <option value="">All groups</option>
+            {["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"].map((group) => (
+              <option key={group}>{group}</option>
+            ))}
+          </select>
+          <select name="product" defaultValue={params.product ?? ""} className="input">
+            <option value="">All components</option>
+            {products.map((product) => (
+              <option key={product.product_code} value={product.product_code}>
+                {product.component_class}
+              </option>
+            ))}
+          </select>
+          <select name="status" defaultValue={params.status ?? ""} className="input">
+            <option value="">Any status</option>
+            {STATUSES.map((status) => (
+              <option key={status} value={status}>
+                {status.replace(/_/g, " ")}
+              </option>
+            ))}
+          </select>
+          <button className="btn btn-primary">Filter</button>
+        </form>
+      </Card>
 
-      {/* The wireframe draws "+ Add Batch" as a full-width row under the table. */}
-      <div className="mt-4">
-        <LinkButton href="/bank/inventory/new" block>
-          <span aria-hidden="true">+</span> {t("inventory.addBatch")}
-        </LinkButton>
-      </div>
-    </div>
+      <Card>
+        <div className="overflow-x-auto">
+          <table className="table-base">
+            <thead>
+              <tr>
+                <th>Unit</th>
+                <th>Group</th>
+                <th>Component</th>
+                <th>Facility</th>
+                <th>Donor</th>
+                <th>Stored</th>
+                <th>Expires</th>
+                <th>Status</th>
+                <th>Issuable</th>
+              </tr>
+            </thead>
+            <tbody>
+              {units.map((unit) => (
+                <tr key={unit.unit_id}>
+                  <td>
+                    <Link href={`/bank/units/${unit.unit_id}`} className="font-mono text-xs text-brand-700 hover:underline">
+                      {unit.unit_label}
+                    </Link>
+                  </td>
+                  <td className="font-semibold">{unit.abo_rh}</td>
+                  <td>{unit.component_class}</td>
+                  <td>{unit.facility_name}</td>
+                  <td className="text-xs">{unit.donor_name}</td>
+                  <td className="text-xs">{unit.storage_location}</td>
+                  <td className={unit.days_to_expiry < 0 ? "font-semibold text-brand-700" : ""}>
+                    {fmtDateTime(unit.expiration_date_time)}
+                  </td>
+                  <td><StatusBadge status={unit.effective_status} /></td>
+                  <td>{unit.issuable ? "Yes" : "No"}</td>
+                </tr>
+              ))}
+              {units.length === 0 ? (
+                <tr>
+                  <td colSpan={9} className="py-8 text-center text-sm text-ink-500">No unit matches those filters.</td>
+                </tr>
+              ) : null}
+            </tbody>
+          </table>
+        </div>
+      </Card>
+    </>
   );
 }

@@ -1,26 +1,25 @@
 {
-  "name": "wasl",
+  "name": "bloodbank-oltp",
   "version": "1.0.0",
   "private": true,
-  "description": "Wasl - Blood Donation and Coordination Platform for Karachi",
+  "description": "Blood Bank Management System - CS 341 Database Systems term project (centralised inventory, testing and issuing)",
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "next build",
     "start": "next start -p 3000",
     "typecheck": "tsc --noEmit",
-    "test": "node tests/run-all.ts",
-    "verify:api": "node scripts/verify-api-lifecycle.mjs",
-    "db:migrate": "node --env-file-if-exists=.env.local scripts/migrate.ts",
-    "db:seed": "node --env-file-if-exists=.env.local scripts/seed.ts",
-    "db:reset": "node --env-file-if-exists=.env.local scripts/reset.ts"
+    "db:create": "node scripts/db.mjs create",
+    "db:reset": "node scripts/db.mjs reset",
+    "db:seed": "node scripts/db.mjs seed",
+    "db:setup": "node scripts/db.mjs setup",
+    "db:status": "node scripts/db.mjs status",
+    "db:verify": "node scripts/verify.mjs"
   },
   "dependencies": {
-    "@electric-sql/pglite": "0.5.15",
     "next": "15.5.29",
     "pg": "8.23.1",
     "react": "19.1.0",
-    "react-dom": "19.1.0",
-    "server-only": "^0.0.1"
+    "react-dom": "19.1.0"
   },
   "devDependencies": {
     "@types/node": "24.0.10",

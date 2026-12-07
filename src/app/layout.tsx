@@ -1,37 +1,30 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import "./globals.css";
-import { getLocale } from "@/lib/i18n/server";
-import { directionOf } from "@/lib/i18n/types";
+import { Shell } from "@/components/shell";
+import { refreshTimeBasedRules } from "@/lib/refresh";
 
 export const metadata: Metadata = {
-  title: {
-    default: "Wasl — Blood Donation and Coordination Platform for Karachi",
-    template: "%s · Wasl",
-  },
-  description:
-    "Wasl connects verified hospitals, verified blood banks, donation organizations and donors across Karachi. It coordinates information only and never makes medical decisions.",
-  applicationName: "Wasl",
-  robots: { index: false, follow: false },
-};
-
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  themeColor: "#c02f2f",
+  title: "Blood Bank Management System",
+  description: "CS 341 Database Systems term project — centralised blood inventory, testing and issuing",
 };
 
 /**
- * Root layout. Sets the language and text direction on <html> for every page
- * (NFR-LOC-03), so RTL mirrors the whole application, not just one screen.
+ * Every page reads live inventory, so nothing may be pre-rendered at build time.
  */
+export const dynamic = "force-dynamic";
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const locale = await getLocale();
-  const dir = directionOf(locale);
+  try {
+    // BR6 / BR11 / BR13 depend on the clock, so they are applied once per request.
+    await refreshTimeBasedRules();
+  } catch (error) {
+    console.error("Could not refresh time-based rules:", error);
+  }
 
   return (
-    <html lang={locale} dir={dir}>
-      <body className="flex min-h-dvh flex-col">
-        <div className="flex min-h-dvh flex-col">{children}</div>
+    <html lang="en">
+      <body>
+        <Shell>{children}</Shell>
       </body>
     </html>
   );

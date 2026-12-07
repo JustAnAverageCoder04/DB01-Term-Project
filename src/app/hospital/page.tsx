@@ -1,77 +1,126 @@
 import Link from "next/link";
-import { LinkButton, PageHeader, SectionTitle, StatusBadge } from "@/components/ui";
-import { requireVerifiedOrganization } from "@/lib/auth/guards";
-import { getLocale } from "@/lib/i18n/server";
-import { createTranslator } from "@/lib/i18n";
-import { listOwnRequests, sweepExpiredRequests } from "@/lib/requests/data";
-import { componentLabel } from "@/lib/requests/display";
+import { listFacilities, listProducts } from "@/lib/queries/bank";
+import { searchInventory } from "@/lib/queries/hospital";
+import { Badge, Card, PageHeader, StatusBadge } from "@/components/ui";
+import { fmtDate } from "@/lib/format";
 
-/**
- * H-01 - Hospital dashboard.
- *
- * Wireframe: the organization name with its verified badge, "Search blood" and
- * "New request", the active requests (#102, #101) and a notifications button.
- * Sprint 2: the active requests are the hospital's own Open and Partially Fulfilled
- * requests (newest need first), each linking to its H-05 detail, and "My requests"
- * opens the full list H-07 (navigation flow, sheet 12).
- */
-export default async function HospitalDashboardPage() {
-  const session = await requireVerifiedOrganization("/hospital");
-  const locale = await getLocale();
-  const t = createTranslator(locale);
-
-  await sweepExpiredRequests();
-  const { active } = await listOwnRequests(session.user.organization.id, "all");
+export default async function HospitalPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ group?: string; product?: string; facility?: string }>;
+}) {
+  const params = await searchParams;
+  const [results, facilities, products] = await Promise.all([
+    searchInventory({
+      aboRh: params.group,
+      productCode: params.product,
+      facilityId: params.facility ? Number(params.facility) : undefined,
+    }),
+    listFacilities(),
+    listProducts(),
+  ]);
 
   return (
-    <div>
+    <>
       <PageHeader
-        title={session.user.organization.name}
-        actions={<StatusBadge status="verified" label={t("status.verified")} />}
+        title="Central blood availability"
+        subtitle="One search across every blood bank in the city (BR19). Only units that are Ready_for_Issue, inside the 72-hour screening window and not expired are shown — that filtering is done by v_central_inventory."
+        actions={<Link href="/hospital/requests" className="btn btn-secondary">My requests</Link>}
       />
 
-      <div className="grid gap-3 sm:grid-cols-2">
-        <LinkButton href="/hospital/search" block>
-          {t("nav.hospital.search")}
-        </LinkButton>
-        <LinkButton href="/hospital/requests/new" block>
-          {t("nav.hospital.newRequest")}
-        </LinkButton>
-      </div>
+      <Card className="mb-4">
+        <form className="grid gap-3 p-4 sm:grid-cols-[1fr_1fr_1fr_auto]" action="/hospital">
+          <label className="text-xs text-ink-600">
+            Blood group
+            <select name="group" defaultValue={params.group ?? ""} className="input mt-1">
+              <option value="">Any group</option>
+              {["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"].map((group) => (
+                <option key={group}>{group}</option>
+              ))}
+            </select>
+          </label>
+          <label className="text-xs text-ink-600">
+            Component
+            <select name="product" defaultValue={params.product ?? ""} className="input mt-1">
+              <option value="">Any component</option>
+              {products.map((product) => (
+                <option key={product.product_code} value={product.product_code}>
+                  {product.component_class}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="text-xs text-ink-600">
+            Facility
+            <select name="facility" defaultValue={params.facility ?? ""} className="input mt-1">
+              <option value="">Any facility</option>
+              {facilities.map((facility) => (
+                <option key={facility.facility_id} value={facility.facility_id}>
+                  {facility.facility_name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button className="btn btn-primary self-end">Search</button>
+        </form>
+      </Card>
 
-      <div className="mt-6">
-        <SectionTitle>{t("hospital.dashboard.activeRequests")}</SectionTitle>
-        {active.length === 0 ? (
-          <p className="text-sm text-ink-500">{t("hospital.dashboard.noActive")}</p>
-        ) : (
-          <ul className="space-y-2">
-            {active.slice(0, 5).map((request) => (
-              <li key={request.id}>
-                <Link href={`/hospital/requests/${request.id}`} className="list-row hover:bg-ink-50">
-                  <span className="text-base font-semibold text-ink-900">
-                    {request.requestNumber} · {t(`blood.${request.bloodGroup}`)}{" "}
-                    {componentLabel(t, request.component)}
-                  </span>
-                  <span aria-hidden="true" className="rtl-flip text-ink-400">
-                    →
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-        <div className="mt-3">
-          <LinkButton href="/hospital/requests" variant="secondary" size="sm">
-            {t("hospital.dashboard.allRequests")}
-          </LinkButton>
+      <Card>
+        <div className="overflow-x-auto">
+          <table className="table-base">
+            <thead>
+              <tr>
+                <th>Facility</th>
+                <th>Address</th>
+                <th>Group</th>
+                <th>Component</th>
+                <th>Units</th>
+                <th>Earliest expiry</th>
+                <th>Last tested</th>
+                <th />
+              </tr>
+            </thead>
+            <tbody>
+              {results.map((row) => (
+                <tr key={`${row.facility_id}-${row.abo_rh}-${row.product_code}`}>
+                  <td className="font-medium">{row.facility_name}</td>
+                  <td className="text-xs text-ink-500">{row.facility_address}</td>
+                  <td><Badge tone="neutral">{row.abo_rh}</Badge></td>
+                  <td>{row.component_class}</td>
+                  <td className="font-semibold">{row.units_available}</td>
+                  <td>{fmtDate(row.earliest_expiry)}</td>
+                  <td>{fmtDate(row.last_tested_at)}</td>
+                  <td className="text-end">
+                    <Link
+                      href={`/hospital/requests/new?group=${row.abo_rh}&product=${row.product_code}`}
+                      className="btn btn-secondary btn-sm"
+                    >
+                      Request
+                    </Link>
+                  </td>
+                </tr>
+              ))}
+              {results.length === 0 ? (
+                <tr>
+                  <td colSpan={8} className="py-10 text-center">
+                    <p className="text-sm font-semibold text-ink-900">No available stock for that search.</p>
+                    <p className="mt-1 text-sm text-ink-500">
+                      Nothing that is issuable right now matches — try another group or component.
+                    </p>
+                    <Link href="/hospital/requests/new" className="btn btn-primary btn-sm mt-3">
+                      Create a request
+                    </Link>
+                  </td>
+                </tr>
+              ) : null}
+            </tbody>
+          </table>
         </div>
-      </div>
+      </Card>
 
-      <div className="mt-6">
-        <LinkButton href="/notifications" variant="secondary">
-          {t("nav.hospital.notifications")}
-        </LinkButton>
-      </div>
-    </div>
+      <p className="mt-3 flex items-center gap-2 text-xs text-ink-500">
+        <StatusBadge status="Ready_for_Issue" /> the only status included in this list.
+      </p>
+    </>
   );
 }

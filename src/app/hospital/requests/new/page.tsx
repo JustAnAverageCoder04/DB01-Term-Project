@@ -1,61 +1,108 @@
-import { PageHeader } from "@/components/ui";
-import { RequestForm } from "@/components/forms/request-form";
-import { requireRole, requireVerifiedOrganization } from "@/lib/auth/guards";
-import { getLocale } from "@/lib/i18n/server";
-import { createTranslator } from "@/lib/i18n";
-import { pickLabels } from "@/lib/i18n/labels";
-import { COMPONENT_LABEL_KEY } from "@/lib/inventory/labels";
-import { listCollectionBanks } from "@/lib/requests/data";
-import { REQUEST_FORM_LABELS } from "@/lib/requests/labels";
-import { BLOOD_COMPONENTS, BLOOD_GROUPS, pktDate, pktTime } from "@/lib/requests/rules";
+import Link from "next/link";
+import { createRequestAction } from "@/lib/actions";
+import { listFacilities, listProducts } from "@/lib/queries/bank";
+import { listHospitals, listPatients } from "@/lib/queries/hospital";
+import { Card, ErrorBanner, Field, PageHeader } from "@/components/ui";
+import { toLocalInput } from "@/lib/format";
 
-type SearchParams = Promise<Record<string, string | string[] | undefined>>;
-
-/**
- * H-03 - Create blood request (Module 10: FR-REQ-01, FR-REQ-10, UC-04).
- *
- * Wireframe order: Blood group, Component, Units, urgency buttons (Critical / Urgent / Planned), Needed
- * by, Delivery date (Sprint 2 amendment), Contact person, Contact phone, Collection blood bank
- * (optional), the "no patient names" note, Submit and Cancel. H-02's "create a blood request" link carries
- * the searched group and component, which pre-fill the first two fields.
- */
-export default async function NewRequestPage({ searchParams }: { searchParams: SearchParams }) {
-  await requireRole(["hospital"], "/hospital/requests/new");
-  await requireVerifiedOrganization("/hospital/requests/new");
-
-  const locale = await getLocale();
-  const t = createTranslator(locale);
-  const params = await searchParams;
-  const banks = await listCollectionBanks();
-
-  const pick = (value: string | string[] | undefined, allowed: readonly string[]) => {
-    const first = Array.isArray(value) ? value[0] : value;
-    return typeof first === "string" && allowed.includes(first) ? first : "";
-  };
-
-  const now = new Date();
+export default async function NewRequestPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string; group?: string; product?: string }>;
+}) {
+  const { error, group, product } = await searchParams;
+  const [hospitals, patients, products] = await Promise.all([
+    listHospitals(),
+    listPatients(),
+    listProducts(),
+  ]);
+  // facilities are not used on this screen but listing them keeps the query module honest
+  await listFacilities();
 
   return (
-    <div>
-      <PageHeader title={t("hospital.req.title")} subtitle={t("hospital.req.subtitle")} />
-      <RequestForm
-        labels={pickLabels(t, REQUEST_FORM_LABELS)}
-        groups={BLOOD_GROUPS.map((group) => ({ value: group, label: t(`blood.${group}`) }))}
-        components={BLOOD_COMPONENTS.map((component) => ({
-          value: component,
-          label: t(COMPONENT_LABEL_KEY[component]),
-        }))}
-        banks={banks.map((bank) => ({
-          value: bank.id,
-          label: `${bank.name}${bank.area ? ` · ${bank.area}` : ""}`,
-        }))}
-        minDate={pktDate(now)}
-        minDateTime={`${pktDate(now)}T${pktTime(now)}`}
-        initial={{
-          bloodGroup: pick(params.bloodGroup, BLOOD_GROUPS),
-          component: pick(params.component, BLOOD_COMPONENTS),
-        }}
+    <>
+      <PageHeader
+        title="New blood request"
+        subtitle="Quantity, urgency and the needed-by deadline are CHECK-constrained. The request is validated again when a unit is issued against it."
+        actions={<Link href="/hospital/requests" className="btn btn-secondary">Cancel</Link>}
       />
-    </div>
+
+      <ErrorBanner message={error} />
+
+      <Card>
+        <form action={createRequestAction} className="grid gap-4 p-5 sm:grid-cols-2 sm:p-6">
+          <Field label="Hospital" htmlFor="hospital_id" required>
+            <select id="hospital_id" name="hospital_id" required className="input">
+              {hospitals.map((hospital) => (
+                <option key={hospital.hospital_id} value={hospital.hospital_id}>
+                  {hospital.hospital_name}
+                </option>
+              ))}
+            </select>
+          </Field>
+
+          <Field label="Patient" htmlFor="patient_id" required hint="Patients are registered per hospital (MRN).">
+            <select id="patient_id" name="patient_id" required className="input">
+              {patients.map((patient) => (
+                <option key={patient.patient_id} value={patient.patient_id}>
+                  {patient.full_name} — {patient.mrn} — {patient.abo_rh} (hospital {patient.hospital_id})
+                </option>
+              ))}
+            </select>
+          </Field>
+
+          <Field label="Required blood group" htmlFor="abo_rh" required>
+            <select id="abo_rh" name="abo_rh" required className="input" defaultValue={group ?? "O+"}>
+              {["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"].map((value) => (
+                <option key={value}>{value}</option>
+              ))}
+            </select>
+          </Field>
+
+          <Field label="Component" htmlFor="product_code" required>
+            <select id="product_code" name="product_code" required className="input" defaultValue={product ?? "E0001"}>
+              {products.map((item) => (
+                <option key={item.product_code} value={item.product_code}>
+                  {item.component_class} ({item.product_code})
+                </option>
+              ))}
+            </select>
+          </Field>
+
+          <Field label="Units required" htmlFor="quantity" required>
+            <input id="quantity" name="quantity" type="number" min={1} max={20} defaultValue={1} required className="input" />
+          </Field>
+
+          <Field label="Urgency" htmlFor="urgency" required hint="Emergency is ranked above Urgent, above Routine (BR14).">
+            <select id="urgency" name="urgency" required className="input" defaultValue="Urgent">
+              <option value="Emergency">Emergency</option>
+              <option value="Urgent">Urgent</option>
+              <option value="Routine">Routine</option>
+            </select>
+          </Field>
+
+          <div className="sm:col-span-2">
+            <Field
+              label="Needed by"
+              htmlFor="needed_by"
+              hint="The request expires automatically once this time passes without being fulfilled (BR13)."
+            >
+              <input
+                id="needed_by"
+                name="needed_by"
+                type="datetime-local"
+                className="input"
+                defaultValue={toLocalInput(new Date(Date.now() + 6 * 3600_000))}
+              />
+            </Field>
+          </div>
+
+          <div className="sm:col-span-2 flex justify-end gap-2">
+            <Link href="/hospital" className="btn btn-secondary">Cancel</Link>
+            <button className="btn btn-primary">Submit request</button>
+          </div>
+        </form>
+      </Card>
+    </>
   );
 }

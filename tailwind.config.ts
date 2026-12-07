@@ -1,11 +1,16 @@
 import type { Config } from "tailwindcss";
 
+/**
+ * Design tokens for the Blood Bank console.
+ * `brand` = the red used for primary actions and blood states,
+ * `ink` = neutrals, `ok` / `warn` = the other semantic colours.
+ */
 const config: Config = {
-  content: ["./src/**/*.{ts,tsx,mdx}"],
+  content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        wasl: {
+        brand: {
           50: "#fdf3f3",
           100: "#fbe4e4",
           200: "#f8cdcd",
@@ -57,37 +62,16 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: [
-          "Inter",
-          "Segoe UI",
-          "system-ui",
-          "-apple-system",
-          "Helvetica Neue",
-          "Arial",
-          "sans-serif",
-        ],
-        urdu: [
-          "Noto Nastaliq Urdu",
-          "Jameel Noori Nastaleeq",
-          "Noto Naskh Arabic",
-          "Segoe UI",
-          "Tahoma",
-          "sans-serif",
-        ],
+        sans: ["Inter", "Segoe UI", "system-ui", "-apple-system", "Helvetica Neue", "Arial", "sans-serif"],
+        mono: ["Cascadia Code", "Consolas", "ui-monospace", "monospace"],
       },
-      borderRadius: {
-        pill: "9999px",
-      },
+      borderRadius: { pill: "9999px" },
       boxShadow: {
         card: "0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.10)",
         pop: "0 10px 30px rgba(16, 24, 40, 0.14)",
       },
-      minHeight: {
-        touch: "44px",
-      },
-      minWidth: {
-        touch: "44px",
-      },
+      minHeight: { touch: "44px" },
+      minWidth: { touch: "44px" },
     },
   },
   plugins: [],

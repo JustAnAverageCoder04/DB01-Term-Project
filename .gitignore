@@ -6,24 +6,17 @@ node_modules/
 .next/
 out/
 next-env.d.ts
+*.tsbuildinfo
 
-# local database / PGlite data
-.data/
-
-# env
-.env
+# local secrets
 .env.local
-.env.*.local
+.env*.local
 
-# logs & os
+# logs and editor files
 *.log
 .DS_Store
 Thumbs.db
 
-# test & coverage output
-coverage/
-test-results/
-playwright-report/
-
-# typescript build info
-*.tsbuildinfo
+# database dumps / backups
+*.dump
+*.backup

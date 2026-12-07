@@ -1,272 +1,224 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Alert, Badge, Card, LinkButton, PageHeader, SectionTitle, VerifiedMark } from "@/components/ui";
-import { DonorOutcome } from "@/components/forms/donor-outcome";
-import { FlagButton } from "@/components/forms/flag-button";
-import { RequestActions } from "@/components/forms/request-actions";
-import { requireRole, requireVerifiedOrganization } from "@/lib/auth/guards";
-import { formatDateTime } from "@/lib/format";
-import { getLocale } from "@/lib/i18n/server";
-import { createTranslator } from "@/lib/i18n";
-import { pickLabels } from "@/lib/i18n/labels";
-import {
-  getOwnRequest,
-  loadBankOffers,
-  loadHistory,
-  loadWillingDonors,
-  sweepExpiredRequests,
-} from "@/lib/requests/data";
-import {
-  componentLabel,
-  describeChange,
-  formatDeliveryDate,
-  formatNeededBy,
-  STATUS_KEY,
-  STATUS_TONE,
-  URGENCY_KEY,
-  URGENCY_TONE,
-} from "@/lib/requests/display";
-import { REQUEST_ACTION_LABELS } from "@/lib/requests/labels";
-import { canEdit, isActiveStatus, isUuid, type FieldChange } from "@/lib/requests/rules";
+import { createSampleAction, issueAction } from "@/lib/actions";
+import { requestIssues, getRequest, requestSamples } from "@/lib/queries/hospital";
+import { unitsForRequest } from "@/lib/queries/bank";
+import { Badge, Card, CardHeader, PageHeader, StatusBadge } from "@/components/ui";
+import { fmtDateTime, relative } from "@/lib/format";
 
-/**
- * H-05 - Request detail (Module 10: FR-REQ-03, FR-REQ-05, FR-REQ-08, FR-REQ-10, 10.5, 10.11).
- *
- * Wireframe: the request title with group and component, the status line, "Request information" (needed
- * by, delivery date, contact person, collection bank), "Bank offers", "Willing donors" with the outcome
- * buttons, and the status actions "Mark partially fulfilled", "Mark fulfilled" and "Cancel request".
- * The status history, "Edit request" and the "Report" control are added by the SRS (FR-REQ-05, FR-REQ-08)
- * and the administrator oversight module (A-05). Only the owning hospital can open a request; another
- * hospital's request is a 404.
- */
-export default async function RequestDetailPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  await requireRole(["hospital"], `/hospital/requests/${id}`);
-  const session = await requireVerifiedOrganization(`/hospital/requests/${id}`);
-  if (!isUuid(id)) notFound();
+export default async function RequestDetailPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ ok?: string; error?: string }>;
+}) {
+  const requestId = Number((await params).id);
+  if (!Number.isFinite(requestId)) notFound();
 
-  await sweepExpiredRequests();
-  const request = await getOwnRequest(session.user.organization.id, id);
+  const { ok, error } = await searchParams;
+  const request = await getRequest(requestId);
   if (!request) notFound();
 
-  const locale = await getLocale();
-  const t = createTranslator(locale);
-  const [history, offers, donors] = await Promise.all([
-    loadHistory(id),
-    loadBankOffers(id),
-    loadWillingDonors(id),
+  const [samples, issues, units] = await Promise.all([
+    requestSamples(requestId),
+    requestIssues(requestId),
+    unitsForRequest(requestId),
   ]);
-  const active = isActiveStatus(request.status);
-  const actionLabels = pickLabels(t, REQUEST_ACTION_LABELS);
+
+  const open = request.status === "Pending" || request.status === "Partially Fulfilled";
+  const validSamples = samples.filter((sample) => sample.still_valid);
 
   return (
-    <div>
+    <>
       <PageHeader
-        title={t("hospital.detail.heading", {
-          number: request.requestNumber,
-          group: t(`blood.${request.bloodGroup}`),
-          component: componentLabel(t, request.component),
-          units: request.units,
-        })}
-        subtitle={t("hospital.detail.subtitle")}
-        backLink={{ href: "/hospital/requests", label: t("hospital.detail.backToList") }}
-        actions={
-          canEdit(request.status) ? (
-            <LinkButton href={`/hospital/requests/${request.id}/edit`} variant="secondary" size="sm">
-              {t("hospital.detail.editRequest")}
-            </LinkButton>
-          ) : null
-        }
+        title={`Request #${request.request_id}`}
+        subtitle={`${request.hospital_name} · ${request.patient_name} (${request.mrn}) · needs ${request.required_abo_rh} ${request.component_class}`}
+        actions={<Link href="/hospital/requests" className="btn btn-secondary">All requests</Link>}
       />
 
-      <div className="mb-5 flex flex-wrap items-center gap-2">
-        <Badge tone={STATUS_TONE[request.status]}>{t(STATUS_KEY[request.status])}</Badge>
-        <Badge tone={URGENCY_TONE[request.urgency]}>{t(URGENCY_KEY[request.urgency])}</Badge>
-        {request.unitsReceived > 0 ? (
-          <span className="text-sm text-ink-500">
-            {t("hospital.detail.receivedLine", { received: request.unitsReceived, units: request.units })}
-          </span>
-        ) : null}
-      </div>
-
-      {!active ? (
-        <div className="mb-4">
-          <Alert tone="info">{t("hospital.detail.closedNote")}</Alert>
+      {ok ? (
+        <div className="mb-4 rounded-xl border border-ok-200 bg-ok-50 px-4 py-3 text-sm text-ok-900">{ok}</div>
+      ) : null}
+      {error ? (
+        <div className="mb-4 rounded-xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm text-brand-800">
+          <span className="font-semibold">Refused by the database: </span>
+          {error}
         </div>
       ) : null}
 
-      <Card className="card-pad space-y-1">
-        <h2 className="text-base font-semibold text-ink-900">{t("hospital.detail.info")}</h2>
-        <p className="text-sm text-ink-600">
-          {t("hospital.detail.neededByLine", {
-            when: formatNeededBy(request.neededBy, locale),
-            date: formatDeliveryDate(request.deliveryDate, locale),
-          })}
-        </p>
-        <p className="text-sm text-ink-600" dir="auto">
-          {t("hospital.detail.contactLine", { person: request.contactPerson, phone: request.contactPhone })}
-        </p>
-        <p className="text-sm text-ink-600">
-          {request.collectionBankName
-            ? t("hospital.detail.collectionLine", {
-                bank: `${request.collectionBankName}${request.collectionBankVerified ? ` (${t("status.verified")})` : ""}`,
-              })
-            : t("hospital.detail.noCollection")}
-        </p>
-        {request.status === "cancelled" && request.cancelReason ? (
-          <p className="text-sm text-ink-600" dir="auto">
-            {t("hospital.detail.cancelReasonLine", { reason: request.cancelReason })}
-          </p>
-        ) : null}
-      </Card>
+      <div className="grid gap-4 lg:grid-cols-3">
+        <Card className="lg:col-span-1">
+          <CardHeader title="Request" />
+          <dl className="divide-y divide-ink-100 px-5 pb-4">
+            <Row label="Status"><StatusBadge status={request.status} /></Row>
+            <Row label="Urgency"><StatusBadge status={request.urgency} /></Row>
+            <Row label="Quantity">{request.quantity}</Row>
+            <Row label="Issued">{request.issued_units}</Row>
+            <Row label="Remaining">{request.remaining_units}</Row>
+            <Row label="Requested">{fmtDateTime(request.request_date)}</Row>
+            <Row label="Needed by">
+              <span className={request.overdue ? "font-semibold text-brand-700" : ""}>
+                {request.needed_by ? fmtDateTime(request.needed_by) : "—"}
+              </span>
+            </Row>
+          </dl>
+        </Card>
 
-      <Card className="card-pad mt-4 space-y-2">
-        <h2 className="text-base font-semibold text-ink-900">{t("hospital.detail.bankOffers")}</h2>
-        {offers.length === 0 ? (
-          <p className="text-sm text-ink-500">{t("hospital.detail.noOffers")}</p>
-        ) : (
-          <ul className="space-y-2">
-            {offers.map((offer) => (
-              <li key={offer.id} className="space-y-0.5">
-                <VerifiedMark
-                  label={offer.bankName}
-                  status={offer.bankVerified ? "verified" : "pending"}
-                />
-                <p className="text-sm text-ink-600">
-                  {t("hospital.detail.offerLine", {
-                    bank: offer.bankName,
-                    units: offer.units,
-                    reserved: offer.reservedUnits,
-                    time: formatDateTime(offer.createdAt, locale),
-                  })}
-                </p>
-                {offer.bankPhone ? (
-                  <p className="text-sm text-ink-500" dir="ltr">
-                    {offer.bankPhone}
-                  </p>
-                ) : null}
-              </li>
-            ))}
-          </ul>
-        )}
-      </Card>
-
-      <Card className="card-pad mt-4 space-y-3">
-        <h2 className="text-base font-semibold text-ink-900">{t("hospital.detail.willingDonors")}</h2>
-        {donors.length === 0 ? (
-          <p className="text-sm text-ink-500">{t("hospital.detail.noDonors")}</p>
-        ) : (
-          <ul className="space-y-4">
-            {donors.map((donor) => (
-              <li key={donor.donorId} className="space-y-2">
-                <p className="text-sm font-semibold text-ink-900" dir="auto">
-                  {t("hospital.detail.donorLine", {
-                    name: donor.name,
-                    group: donor.bloodGroup ? t(`blood.${donor.bloodGroup}`) : "—",
-                    area: donor.area ?? "—",
-                    phone: donor.phone ?? "—",
-                    time: formatDateTime(donor.respondedAt, locale),
-                  })}
-                </p>
-                <DonorOutcome
-                  requestId={request.id}
-                  donorId={donor.donorId}
-                  current={donor.outcome}
-                  labels={actionLabels}
-                />
-              </li>
-            ))}
-          </ul>
-        )}
-      </Card>
-
-      {active ? (
-        <div className="mt-6">
-          <SectionTitle>{t("hospital.detail.statusActions")}</SectionTitle>
-          <RequestActions
-            requestId={request.id}
-            units={request.units}
-            unitsReceived={request.unitsReceived}
-            labels={actionLabels}
+        <Card className="lg:col-span-2">
+          <CardHeader
+            title="Crossmatch samples"
+            description="Each sample is valid for 72 hours after collection (BR17). An issue needs a valid sample."
+            action={
+              <form action={createSampleAction}>
+                <input type="hidden" name="request_id" value={request.request_id} />
+                <button className="btn btn-secondary btn-sm">Take sample</button>
+              </form>
+            }
           />
-        </div>
-      ) : null}
-
-      <div className="mt-6">
-        <SectionTitle>{t("hospital.detail.history")}</SectionTitle>
-        <ol className="space-y-2" data-testid="request-history">
-          {history.map((entry) => {
-            const changes = Array.isArray((entry.details as { changes?: FieldChange[] }).changes)
-              ? ((entry.details as { changes: FieldChange[] }).changes as FieldChange[])
-              : [];
-            const received = (entry.details as { unitsReceived?: number }).unitsReceived;
-            const total = (entry.details as { units?: number }).units;
-            const automatic = Boolean((entry.details as { automatic?: boolean }).automatic);
-            return (
-              <li key={entry.id} className="list-row flex-col items-start gap-1">
-                <p className="text-sm font-semibold text-ink-900">
-                  {entry.event === "created"
-                    ? t("hospital.detail.historyCreated")
-                    : entry.event === "edited"
-                      ? t("hospital.detail.historyEdited")
-                      : t("hospital.detail.historyStatus", {
-                          from: entry.fromStatus ? t(STATUS_KEY[entry.fromStatus]) : "—",
-                          to: entry.toStatus ? t(STATUS_KEY[entry.toStatus]) : "—",
-                        })}
-                </p>
-                {changes.map((change) => (
-                  <p key={change.field} className="text-sm text-ink-600">
-                    {describeChange(change, t, locale)}
-                  </p>
+          <div className="overflow-x-auto">
+            <table className="table-base">
+              <thead>
+                <tr>
+                  <th>Sample</th>
+                  <th>Collected</th>
+                  <th>Status</th>
+                  <th>Valid</th>
+                </tr>
+              </thead>
+              <tbody>
+                {samples.map((sample) => (
+                  <tr key={sample.sample_id}>
+                    <td>{sample.sample_id}</td>
+                    <td className="text-xs">{fmtDateTime(sample.collected_at)}</td>
+                    <td><StatusBadge status={sample.testing_status} /></td>
+                    <td>{sample.still_valid ? <Badge tone="ok">yes</Badge> : <Badge tone="danger">expired</Badge>}</td>
+                  </tr>
                 ))}
-                {entry.event === "status_changed" && received !== undefined && total !== undefined ? (
-                  <p className="text-sm text-ink-600">
-                    {t("hospital.detail.historyReceived", { received, units: total })}
-                  </p>
+                {samples.length === 0 ? (
+                  <tr>
+                    <td colSpan={4} className="py-6 text-center text-sm text-ink-500">
+                      No sample yet — take one before issuing.
+                    </td>
+                  </tr>
                 ) : null}
-                {entry.reason && entry.reason !== "needed_by_passed" ? (
-                  <p className="text-sm text-ink-600" dir="auto">
-                    {t("hospital.detail.changeReason", { reason: entry.reason })}
-                  </p>
-                ) : null}
-                {entry.reason === "needed_by_passed" ? (
-                  <p className="text-sm text-ink-600">{t("hospital.detail.historyNeededBy")}</p>
-                ) : null}
-                <p className="text-xs text-ink-500">
-                  {formatDateTime(entry.createdAt, locale)} ·{" "}
-                  {automatic
-                    ? t("hospital.detail.historyAuto")
-                    : entry.actorName
-                      ? t("hospital.detail.historyBy", { name: entry.actorName })
-                      : ""}
-                </p>
-              </li>
-            );
-          })}
-        </ol>
+              </tbody>
+            </table>
+          </div>
+        </Card>
       </div>
 
-      {active ? (
-        <div className="mt-6">
-          <FlagButton
-            entityType="request"
-            entityId={request.id}
-            labels={{
-              report: t("admin.flags.report"),
-              title: t("admin.flags.reportTitle"),
-              hint: t("admin.flags.reportHint"),
-              placeholder: t("admin.flags.reportPlaceholder"),
-              submit: t("admin.flags.reportSubmit"),
-              cancel: t("action.cancel"),
-              success: t("admin.flags.reportSuccess"),
-              error: t("admin.flags.reportError"),
-              already: t("admin.flags.reportAlready"),
-              unavailable: t("admin.flags.requestUnavailable"),
-              notVisible: t("admin.flags.reportNotVisible"),
-              notFound: t("admin.flags.reportNotFound"),
-            }}
+      {open ? (
+        <Card className="mt-4">
+          <CardHeader
+            title="Compatible units in stock"
+            description="Only units that are issuable, of the requested group and component (BR16). Issuing runs every check in trg_issue_check."
           />
+          <div className="overflow-x-auto">
+            <table className="table-base">
+              <thead>
+                <tr>
+                  <th>Unit</th>
+                  <th>Facility</th>
+                  <th>Expires</th>
+                  <th>Days</th>
+                  <th>Sample</th>
+                  <th />
+                </tr>
+              </thead>
+              <tbody>
+                {units.map((unit) => (
+                  <tr key={unit.unit_id}>
+                    <td className="font-mono text-xs">{unit.unit_label}</td>
+                    <td>{unit.facility_name}</td>
+                    <td>{fmtDateTime(unit.expiration_date_time)}</td>
+                    <td>{unit.days_to_expiry}</td>
+                    <td colSpan={2}>
+                      <form action={issueAction} className="flex flex-wrap items-center gap-2">
+                        <input type="hidden" name="request_id" value={request.request_id} />
+                        <input type="hidden" name="unit_id" value={unit.unit_id} />
+                        <select name="sample_id" className="input py-2 text-sm" required disabled={validSamples.length === 0}>
+                          {validSamples.map((sample) => (
+                            <option key={sample.sample_id} value={sample.sample_id}>
+                              Sample {sample.sample_id}
+                            </option>
+                          ))}
+                        </select>
+                        <button className="btn btn-primary btn-sm" disabled={validSamples.length === 0}>
+                          Issue unit
+                        </button>
+                        {validSamples.length === 0 ? (
+                          <span className="text-xs text-brand-700">take a sample first</span>
+                        ) : null}
+                      </form>
+                    </td>
+                  </tr>
+                ))}
+                {units.length === 0 ? (
+                  <tr>
+                    <td colSpan={6} className="py-8 text-center text-sm text-ink-500">
+                      No issuable unit matches {request.required_abo_rh} {request.component_class} right now.
+                      <Link href="/hospital" className="ms-1 text-brand-700 hover:underline">
+                        Search the central inventory
+                      </Link>
+                    </td>
+                  </tr>
+                ) : null}
+              </tbody>
+            </table>
+          </div>
+        </Card>
+      ) : (
+        <div className="mt-4 rounded-xl border border-ink-200 bg-ink-50 px-4 py-3 text-sm text-ink-700">
+          This request is {request.status.toLowerCase()} and can no longer receive units.
         </div>
-      ) : null}
+      )}
+
+      <Card className="mt-4">
+        <CardHeader title="Units issued" description="issue rows, joined to the unit and the staff member who issued it." />
+        <div className="overflow-x-auto">
+          <table className="table-base">
+            <thead>
+              <tr>
+                <th>Unit</th>
+                <th>Group</th>
+                <th>Component</th>
+                <th>Crossmatch</th>
+                <th>Issued by</th>
+                <th>When</th>
+              </tr>
+            </thead>
+            <tbody>
+              {issues.map((issue) => (
+                <tr key={issue.issue_id}>
+                  <td className="font-mono text-xs">{issue.unit_label}</td>
+                  <td>{issue.abo_rh}</td>
+                  <td>{issue.component_class}</td>
+                  <td><StatusBadge status={issue.crossmatch_result} /></td>
+                  <td>{issue.issued_by_name}</td>
+                  <td className="text-xs">
+                    {fmtDateTime(issue.issue_timestamp)} · {relative(issue.issue_timestamp)}
+                  </td>
+                </tr>
+              ))}
+              {issues.length === 0 ? (
+                <tr>
+                  <td colSpan={6} className="py-6 text-center text-sm text-ink-500">Nothing issued yet.</td>
+                </tr>
+              ) : null}
+            </tbody>
+          </table>
+        </div>
+      </Card>
+    </>
+  );
+}
+
+function Row({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="flex items-center justify-between gap-4 py-2.5">
+      <dt className="text-sm text-ink-500">{label}</dt>
+      <dd className="text-sm font-medium text-ink-900">{children}</dd>
     </div>
   );
 }

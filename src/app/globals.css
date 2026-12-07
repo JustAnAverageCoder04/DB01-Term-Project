@@ -16,35 +16,28 @@
 
   body {
     @apply bg-ink-50 text-ink-950 antialiased;
-    font-size: 16px; /* NFR-USA-05: at least 16px */
+    font-size: 16px;
     line-height: 1.5;
     min-height: 100dvh;
   }
 
-  /* NFR-LOC-03: Urdu is right to left with a legible typeface. */
-  html[dir="rtl"] body {
-    @apply font-urdu;
-    line-height: 1.85;
-  }
-
-  /* NFR-LOC-03: no text may be clipped on a 360px screen. */
   html,
   body {
     overflow-x: hidden;
   }
 
   :focus-visible {
-    @apply outline-none ring-2 ring-wasl-600 ring-offset-2 ring-offset-white;
+    @apply outline-none ring-2 ring-brand-600 ring-offset-2 ring-offset-white;
   }
 
   ::selection {
-    @apply bg-wasl-200 text-wasl-950;
+    @apply bg-brand-200 text-brand-950;
   }
 }
 
 /* --------------------------------------------------------------------------
-   Components - the visual language taken from the wireframes: pill buttons,
-   a top header bar, rounded fields and bordered cards.
+   Components — the visual language of the console: pill buttons, a header bar,
+   rounded fields, bordered cards and a compact data table.
    -------------------------------------------------------------------------- */
 @layer components {
   .btn {
@@ -54,7 +47,7 @@
   }
 
   .btn-primary {
-    @apply bg-wasl-600 text-white shadow-sm hover:bg-wasl-700 active:bg-wasl-800;
+    @apply bg-brand-600 text-white shadow-sm hover:bg-brand-700 active:bg-brand-800;
   }
 
   .btn-secondary {
@@ -66,7 +59,7 @@
   }
 
   .btn-danger {
-    @apply bg-wasl-700 text-white hover:bg-wasl-800 active:bg-wasl-900;
+    @apply bg-brand-700 text-white hover:bg-brand-800 active:bg-brand-900;
   }
 
   .btn-sm {
@@ -80,11 +73,11 @@
   .input {
     @apply block w-full rounded-xl border border-ink-300 bg-white px-4 py-3 text-base
            text-ink-950 placeholder:text-ink-400
-           focus:border-wasl-500 focus:outline-none focus:ring-2 focus:ring-wasl-200;
+           focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200;
   }
 
   .input-error {
-    @apply border-wasl-500 focus:border-wasl-600 focus:ring-wasl-100;
+    @apply border-brand-500 focus:border-brand-600 focus:ring-brand-100;
   }
 
   .label {
@@ -96,7 +89,7 @@
   }
 
   .error-text {
-    @apply mt-1.5 flex items-start gap-1 text-sm font-medium text-wasl-700;
+    @apply mt-1.5 flex items-start gap-1 text-sm font-medium text-brand-700;
   }
 
   .card {
@@ -116,7 +109,7 @@
   }
 
   .brand-mark {
-    @apply flex h-9 w-9 items-center justify-center rounded-xl bg-wasl-600 text-sm font-black text-white;
+    @apply flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-sm font-black text-white;
   }
 
   .nav-link {
@@ -125,31 +118,31 @@
   }
 
   .nav-link-active {
-    @apply bg-wasl-50 text-wasl-800 hover:bg-wasl-100 hover:text-wasl-900;
+    @apply bg-brand-50 text-brand-800 hover:bg-brand-100 hover:text-brand-900;
   }
 
   .badge {
     @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold;
   }
 
-  .badge-verified {
+  .badge-ok {
     @apply bg-ok-100 text-ok-800;
   }
 
-  .badge-pending {
+  .badge-warn {
     @apply bg-warn-100 text-warn-800;
   }
 
-  .badge-rejected {
-    @apply bg-wasl-100 text-wasl-800;
-  }
-
-  .badge-suspended {
-    @apply bg-ink-200 text-ink-800;
+  .badge-danger {
+    @apply bg-brand-100 text-brand-800;
   }
 
   .badge-neutral {
     @apply bg-ink-100 text-ink-700;
+  }
+
+  .badge-info {
+    @apply bg-sky-100 text-sky-800;
   }
 
   .table-base {
@@ -191,23 +184,17 @@
   .eyebrow {
     @apply text-xs font-semibold uppercase tracking-widest text-ink-500;
   }
+
+  /* a monospace code block used to show the SQL behind a screen */
+  .code-block {
+    @apply overflow-x-auto rounded-xl bg-ink-950 px-4 py-3 font-mono text-xs leading-6 text-ink-100;
+  }
 }
 
-/* --------------------------------------------------------------------------
-   Utilities used by a few screens
-   -------------------------------------------------------------------------- */
 @layer utilities {
   .panel-scroll {
     max-height: min(70vh, 40rem);
     overflow-y: auto;
-  }
-
-  .rtl-flip {
-    transform: scaleX(1);
-  }
-
-  html[dir="rtl"] .rtl-flip {
-    transform: scaleX(-1);
   }
 }
 

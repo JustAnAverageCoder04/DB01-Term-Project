@@ -1,94 +1,75 @@
 /**
- * Formatting helpers. NFR-LOC-05: dates and times are shown in PKT
- * (Asia/Karachi) on the Gregorian calendar, consistently in both languages.
+ * Formatting helpers. Every date the user sees is Karachi time (PKT, UTC+5),
+ * because the database stores UTC.
  */
 
-import type { Locale } from "./i18n/types";
+const PKT = "Asia/Karachi";
 
-export const PKT_TIME_ZONE = "Asia/Karachi";
+const dateFormat = new Intl.DateTimeFormat("en-GB", {
+  timeZone: PKT,
+  day: "2-digit",
+  month: "short",
+  year: "numeric",
+});
 
-function intlLocale(locale: Locale): string {
-  return locale === "ur" ? "ur-PK" : "en-GB";
-}
+const dateTimeFormat = new Intl.DateTimeFormat("en-GB", {
+  timeZone: PKT,
+  day: "2-digit",
+  month: "short",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  hour12: false,
+});
 
-function toDate(value: Date | string | null | undefined): Date | null {
-  if (!value) return null;
+export function fmtDate(value: string | Date | null | undefined): string {
+  if (!value) return "—";
   const date = typeof value === "string" ? new Date(value) : value;
-  return Number.isNaN(date.getTime()) ? null : date;
+  if (Number.isNaN(date.getTime())) return "—";
+  return dateFormat.format(date);
 }
 
-/** e.g. "12 Nov 2026" */
-export function formatDate(value: Date | string | null | undefined, locale: Locale = "en"): string {
-  const date = toDate(value);
-  if (!date) return "—";
-  return new Intl.DateTimeFormat(intlLocale(locale), {
-    timeZone: PKT_TIME_ZONE,
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  }).format(date);
+export function fmtDateTime(value: string | Date | null | undefined): string {
+  if (!value) return "—";
+  const date = typeof value === "string" ? new Date(value) : value;
+  if (Number.isNaN(date.getTime())) return "—";
+  return dateTimeFormat.format(date);
 }
 
-/** e.g. "12 Nov 2026, 18:00" (PKT) */
-export function formatDateTime(
-  value: Date | string | null | undefined,
-  locale: Locale = "en",
-): string {
-  const date = toDate(value);
-  if (!date) return "—";
-  return new Intl.DateTimeFormat(intlLocale(locale), {
-    timeZone: PKT_TIME_ZONE,
-    day: "numeric",
-    month: "short",
+/** "3 days ago", "in 2 hours" — for audit rows and deadlines. */
+export function relative(value: string | Date | null | undefined): string {
+  if (!value) return "—";
+  const date = typeof value === "string" ? new Date(value) : value;
+  const diffMs = date.getTime() - Date.now();
+  const abs = Math.abs(diffMs);
+  const minute = 60_000;
+  const hour = 60 * minute;
+  const day = 24 * hour;
+
+  let text: string;
+  if (abs < minute) text = "less than a minute";
+  else if (abs < hour) text = `${Math.round(abs / minute)} min`;
+  else if (abs < day) text = `${Math.round(abs / hour)} h`;
+  else text = `${Math.round(abs / day)} days`;
+
+  return diffMs < 0 ? `${text} ago` : `in ${text}`;
+}
+
+export function titleCase(value: string): string {
+  return value
+    .replace(/_/g, " ")
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
+
+/** ISO string for a datetime-local input, in Karachi time. */
+export function toLocalInput(value: Date = new Date()): string {
+  const parts = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: PKT,
     year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
     hour: "2-digit",
     minute: "2-digit",
-    hour12: false,
-  }).format(date);
-}
-
-/** Short time only, e.g. "18:00" */
-export function formatTime(value: Date | string | null | undefined, locale: Locale = "en"): string {
-  const date = toDate(value);
-  if (!date) return "—";
-  return new Intl.DateTimeFormat(intlLocale(locale), {
-    timeZone: PKT_TIME_ZONE,
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  }).format(date);
-}
-
-/** "Now", "5 min ago", "3 h ago", "2 d ago" - localized by the caller. */
-export function relativeTimeParts(
-  value: Date | string | null | undefined,
-  now: Date = new Date(),
-): { unit: "now" | "minutes" | "hours" | "days"; count: number } {
-  const date = toDate(value);
-  if (!date) return { unit: "now", count: 0 };
-  const diffMinutes = Math.max(0, Math.floor((now.getTime() - date.getTime()) / 60000));
-  if (diffMinutes < 1) return { unit: "now", count: 0 };
-  if (diffMinutes < 60) return { unit: "minutes", count: diffMinutes };
-  const hours = Math.floor(diffMinutes / 60);
-  if (hours < 24) return { unit: "hours", count: hours };
-  return { unit: "days", count: Math.floor(hours / 24) };
-}
-
-/** Days and hours waited, used by the administrator's verification queue. */
-export function waitingTimeParts(
-  createdAt: Date | string,
-  now: Date = new Date(),
-): { days: number; hours: number } {
-  const date = toDate(createdAt);
-  if (!date) return { days: 0, hours: 0 };
-  const diffMs = Math.max(0, now.getTime() - date.getTime());
-  const diffHours = Math.floor(diffMs / 3600000);
-  return { days: Math.floor(diffHours / 24), hours: diffHours % 24 };
-}
-
-export function formatFileSize(bytes: number): string {
-  if (!Number.isFinite(bytes) || bytes <= 0) return "0 KB";
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  }).format(value);
+  return parts.replace(" ", "T");
 }
