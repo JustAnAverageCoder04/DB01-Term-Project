@@ -510,6 +510,7 @@ body(
 # ========================================================= 5 application
 
 doc.add_heading("5. Application Design and Flow", level=1)
+doc.add_heading("5.1 Framework and PostgreSQL connection", level=2)
 body(
     "The application is a Next.js 15 (App Router) project in TypeScript with React 19 and Tailwind, "
     "connecting to PostgreSQL 18 through pg (node-postgres). Pages are server components: they run on the "
@@ -547,6 +548,23 @@ body(
     "procedures above, so the rules are enforced in one place for both the web interface and psql."
 )
 
+doc.add_heading("5.2 User journeys", level=2)
+body(
+    "The path a demonstration follows, and the hand-off between the areas at each step. Every arrow is a "
+    "write or a read of the same records; the two branches are the exceptions the database enforces "
+    "itself — a reactive result and an expired unit."
+)
+figure(os.path.join(ROOT, "docs", "diagrams", "flow.png"), 6.8,
+       "Figure 4 — User journeys through the five areas.")
+
+doc.add_heading("5.3 Wireframes", level=2)
+body(
+    "Low-fidelity sketches of the six screens the demonstration uses, drawn before implementation and "
+    "kept as the layout reference. The implemented versions of the first three appear in section 6."
+)
+figure(os.path.join(ROOT, "docs", "diagrams", "wireframes.png"), 6.8,
+       "Figure 5 — Wireframes: overview, donors, record donation, unit detail, laboratory, hospital search.")
+
 # ========================================================= 6 screens
 
 doc.add_heading("6. Screen-by-Screen Functionality and SQL Queries", level=1)
@@ -579,13 +597,13 @@ table(
 caption("Table 7 — Screens, the query behind each, and the CRUD operation.")
 
 figure(cropped(os.path.join(ROOT, "docs", "screenshots", "02-record-donation.png")), 5.9,
-       "Figure 4 — Recording a donation: eligible donors on top, ineligible ones grouped below. "
+       "Figure 6 — Recording a donation: eligible donors on top, ineligible ones grouped below. "
        "Submitting an ineligible donor is refused by the database (BR2).")
 figure(cropped(os.path.join(ROOT, "docs", "screenshots", "07-unit-detail.png")), 5.9,
-       "Figure 5 — Unit detail after a reactive HIV result: the unit is quarantined and the audit row at "
+       "Figure 7 — Unit detail after a reactive HIV result: the unit is quarantined and the audit row at "
        "the bottom was written by the trigger, not the application (BR5).")
 figure(cropped(os.path.join(ROOT, "docs", "screenshots", "05-request-issue.png")), 5.9,
-       "Figure 6 — A hospital request with a compatible unit and a valid 72-hour sample ready to issue "
+       "Figure 8 — A hospital request with a compatible unit and a valid 72-hour sample ready to issue "
        "(BR15–BR18).")
 
 # ========================================================= 7 contributions
